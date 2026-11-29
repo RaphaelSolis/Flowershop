@@ -90,6 +90,7 @@ section { margin-top: 24px; padding: clamp(12px, 2.8vw, 26px); background: #fffe
 table { width: 100%; border-collapse: collapse; }
 th, td { padding: 8px; text-align: left; border-bottom: 1px solid var(--line); }
 thead th { font-size: .9rem; background: var(--pink); }
+#stock-list th[scope="rowgroup"] { background: var(--cream); }
 .product-filters { display: flex; flex-wrap: wrap; gap: 8px; }
 .product-filters label { width: auto; }
 .product-identity { min-width: 0; display: flex; align-items: center; gap: 10px; font-weight: 400; overflow-wrap: anywhere; }

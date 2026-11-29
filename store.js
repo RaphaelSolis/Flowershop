@@ -3,9 +3,10 @@ const PetalStore = (function () {
   const memory = {};
   const initialStock = 20;
   const maxReviewAttachments = 5;
+  const inventoryRecipient = "shop";
   const addonCounterparts = ["gifts-2", "gifts-1", "gifts-5", "gifts-6", "gifts-4", "gifts-3"];
   const productSections = [...new Set(allProducts.map(product => product.section))];
-  const storageMessage = "Could not save your changes. Browser storage is full or unavailable. Free some space and try again.";
+  const storageMessage = "Could not save your changes. Please try again.";
   const orderStatusTransitions = {
     Placed: ["Confirmed", "Cancelled"],
     Confirmed: ["Dispatched", "Cancelled"],
@@ -84,7 +85,7 @@ const PetalStore = (function () {
         const request = indexedDB.open("petal-media", 1);
         request.onupgradeneeded = () => request.result.createObjectStore("files");
         request.onsuccess = () => resolve(request.result);
-        request.onerror = request.onblocked = () => reject(new Error("Could not open browser storage for media."));
+        request.onerror = request.onblocked = () => reject(new Error("Could not access uploaded media. Please try again."));
       }).catch(error => {
         mediaDatabase = null;
         throw error;
@@ -98,7 +99,7 @@ const PetalStore = (function () {
       const transaction = database.transaction("files", mode);
       const request = operation(transaction.objectStore("files"));
       transaction.oncomplete = () => resolve(request.result);
-      transaction.onabort = () => reject(new Error("Could not save or read the media file. Check available browser storage."));
+      transaction.onabort = () => reject(new Error("Could not save or read the media file. Please try again."));
     });
   }
   async function saveMedia(file, imageOnly = false) {
@@ -242,7 +243,12 @@ const PetalStore = (function () {
     if (!/^MEDIA-[A-Z0-9]+$/.test(imageId || "")) throw new Error("Add a product image.");
     const id = makeId("ITEM");
     const product = { id, name: name.trim(), price, section, imageId };
-    writeMany({ "petal-catalog": [product, ...read("petal-catalog", [])], "petal-stock": { ...read("petal-stock", {}), [id]: stock } });
+    const changes = {
+      "petal-catalog": [product, ...read("petal-catalog", [])],
+      "petal-stock": { ...read("petal-stock", {}), [id]: stock },
+    };
+    prependInventoryNotices(changes, [makeNotification("New item: " + product.name + " is now in the catalog.", "inventory", id, inventoryRecipient)]);
+    writeMany(changes);
     return id;
   }
   function customStem(index) {
@@ -441,9 +447,8 @@ const PetalStore = (function () {
     const match = /^addon-([0-5])$/.exec(productId);
     return match ? addonCounterparts[Number(match[1])] : null;
   }
-  function stockLeft(productId) {
+  function stockLeft(productId, stock = read("petal-stock", {})) {
     if (isProductDeleted(productId)) return 0;
-    const stock = read("petal-stock", {});
     const counterpart = addonCounterpart(productId);
     const count = productStock(productId, stock);
     if (!counterpart) return count;
@@ -475,14 +480,18 @@ const PetalStore = (function () {
     return Array.from(required).find(([id, count]) =>
       changed.has(id) && (isProductDeleted(id) || count > productStock(id, stock)));
   }
+  function stockItemName(id) {
+    const item = catalogProduct(id)
+      || (addonCounterpart(id) ? addons[Number(id.slice(6))] : customFlowers.find((_, index) => customStem(index).id === id));
+    if (!item && id !== "custom-bouquet") return "";
+    return productDetails({ id, name: item?.name || "Custom bouquet" }).name;
+  }
   function assertStock(items, changedLine) {
     const stock = read("petal-stock", {});
     const shortage = insufficientStock(stockRequirements(items), stock, changedLine);
     if (shortage) {
       const [id] = shortage;
-      const item = catalogProduct(id)
-        || (addonCounterpart(id) ? addons[Number(id.slice(6))] : customFlowers.find((_, index) => customStem(index).id === id));
-      const name = productDetails({ id, name: item?.name || "Custom bouquet" }).name;
+      const name = stockItemName(id) || "Custom bouquet";
       if (isProductDeleted(id)) throw new Error(name + " is no longer available.");
       const left = productStock(id, stock);
       throw new Error(left ? name + " has only " + left + " left in stock." : name + " is out of stock.");
@@ -495,6 +504,37 @@ const PetalStore = (function () {
     const checked = normalizeLine(line);
     return !!checked && cartFitsStock([checked]);
   }
+  function makeNotification(message, kind, reference, recipient, uniqueId) {
+    return {
+      id: uniqueId || makeId("NOTE"),
+      owner: recipient,
+      message,
+      kind,
+      reference: reference || "",
+      date: new Date().toISOString(),
+      read: false,
+    };
+  }
+  function prependInventoryNotices(changes, notices) {
+    if (notices.length)
+      changes["petal-notifications"] = [...notices, ...(changes["petal-notifications"] ?? read("petal-notifications", []))];
+  }
+  function addStockNotifications(changes, previousStock, productIds, editedName) {
+    const notices = [];
+    for (const id of productIds) {
+      const before = stockLeft(id, previousStock);
+      const after = stockLeft(id, changes["petal-stock"]);
+      if (after === before || (after < before && after > 0)) continue;
+      const name = editedName ?? stockItemName(id);
+      if (!name) continue;
+      const label = addonCounterpart(id) ? name + " (custom bouquet add-on)" : name;
+      const message = after === 0 ? label + " is sold out."
+        : before === 0 ? label + " is back in stock."
+        : "More stock is available for " + label + ".";
+      notices.push(makeNotification(message, "inventory", id, inventoryRecipient));
+    }
+    prependInventoryNotices(changes, notices);
+  }
   function notificationChanges(message, kind, reference, recipient, uniqueId) {
     const list = read("petal-notifications", []);
     const recipientId = recipient || owner();
@@ -505,15 +545,7 @@ const PetalStore = (function () {
       })
     )
       return;
-    list.unshift({
-      id: uniqueId || makeId("NOTE"),
-      owner: recipientId,
-      message: message,
-      kind: kind,
-      reference: reference || "",
-      date: new Date().toISOString(),
-      read: false,
-    });
+    list.unshift(makeNotification(message, kind, reference, recipientId, uniqueId));
     return { "petal-notifications": list, ...(!session() ? { "petal-guest": owner() } : {}) };
   }
   function notify(message, kind, reference, recipient, uniqueId) {
@@ -521,17 +553,29 @@ const PetalStore = (function () {
     if (changes) writeMany(changes);
   }
   function notifications() {
-    return read("petal-notifications", []).filter(function (item) {
-      return item.owner === owner();
-    });
+    const currentOwner = owner();
+    const seen = new Set(read("petal-inventory-read:" + currentOwner, []));
+    return read("petal-notifications", [])
+      .filter(note => note.owner === currentOwner || note.owner === inventoryRecipient)
+      .map(note => note.owner === inventoryRecipient ? { ...note, read: seen.has(note.id) } : note);
   }
   function readNotifications() {
     const list = read("petal-notifications", []);
     const currentOwner = owner();
     const unread = list.filter(note => note.owner === currentOwner && !note.read);
-    if (!unread.length) return;
-    for (const note of unread) note.read = true;
-    write("petal-notifications", list);
+    const changes = {};
+    if (unread.length) {
+      for (const note of unread) note.read = true;
+      changes["petal-notifications"] = list;
+    }
+    const readKey = "petal-inventory-read:" + currentOwner;
+    const seen = new Set(read(readKey, []));
+    const inventoryIds = list.filter(note => note.owner === inventoryRecipient).map(note => note.id);
+    if (inventoryIds.some(id => !seen.has(id))) {
+      changes[readKey] = inventoryIds;
+      if (!session()) changes["petal-guest"] = currentOwner;
+    }
+    if (Object.keys(changes).length) writeMany(changes);
   }
   function syncNotifications() {
     notify(
@@ -564,10 +608,12 @@ const PetalStore = (function () {
   function updateProduct(productId, edits) {
     if (isProductDeleted(productId)) throw new Error("This product has been deleted.");
     const changes = {};
+    let previousStock;
     if (edits.stock !== undefined) {
       if (!Number.isSafeInteger(edits.stock) || edits.stock < 0)
         throw new Error("Stock must be a whole number of zero or more.");
-      changes["petal-stock"] = { ...read("petal-stock", {}), [productId]: edits.stock };
+      previousStock = read("petal-stock", {});
+      changes["petal-stock"] = { ...previousStock, [productId]: edits.stock };
     }
     const productEdits = read("petal-product-edits", {});
     const details = { ...productEdits[productId] };
@@ -583,6 +629,7 @@ const PetalStore = (function () {
     }
     if (edits.name !== undefined || edits.price !== undefined)
       changes["petal-product-edits"] = { ...productEdits, [productId]: details };
+    if (previousStock) addStockNotifications(changes, previousStock, [productId], details.name);
     writeMany(changes);
     if (edits.stock !== undefined) {
       try { syncNotifications(); } catch {}
@@ -652,6 +699,8 @@ const PetalStore = (function () {
       throw new Error("Enter a valid phone number.");
     if (!/^[0-9]{4,10}$/.test(customer.postalCode))
       throw new Error("Enter a valid postal code.");
+    if (!["credit-card", "e-wallet"].includes(payment?.method))
+      throw new Error("Please choose a payment method.");
     if (
       payment.method === "e-wallet" &&
       !["GCash", "Maya"].includes(payment.provider)
@@ -660,11 +709,10 @@ const PetalStore = (function () {
     const items = getCart();
     if (!items.length) throw new Error("Your cart is empty.");
     assertStock(items);
-    const stock = read("petal-stock", {});
+    const previousStock = read("petal-stock", {});
+    const stock = { ...previousStock };
     const reserved = stockRequirements(items);
     for (const [id, count] of reserved) stock[id] = productStock(id, stock) - count;
-    if (!["credit-card", "e-wallet", "cash-on-delivery"].includes(payment.method))
-      throw new Error("Please choose a payment method.");
     if (payment.method === "credit-card" &&
         (payment.mode !== "demo" || !["Visa / Mastercard", "BPI"].includes(payment.provider) ||
          !["Visa", "Mastercard"].includes(payment.brand) || !/^[0-9]{4}$/.test(payment.last4 || "")))
@@ -681,7 +729,6 @@ const PetalStore = (function () {
       })
     );
     const charges = checkoutCharges(items);
-    const cashOnDelivery = payment.method === "cash-on-delivery";
     const order = {
       reference: reference,
       owner: owner(),
@@ -690,9 +737,9 @@ const PetalStore = (function () {
       customer: customer,
       payment: {
         method: payment.method,
-        provider: cashOnDelivery ? "" : payment.provider || "",
-        mode: cashOnDelivery ? "offline" : "demo",
-        status: cashOnDelivery ? "Due on delivery" : "Unpaid",
+        provider: payment.provider || "",
+        mode: "demo",
+        status: "Unpaid",
         ...(payment.method === "credit-card" ? { brand: payment.brand, last4: payment.last4 } : {}),
       },
       items: JSON.parse(JSON.stringify(items)),
@@ -702,7 +749,9 @@ const PetalStore = (function () {
       total: charges.total,
     };
     list.unshift(order);
-    writeMany({ "petal-orders": list, ["petal-cart:" + owner()]: [], "petal-haus-cart": [], "petal-stock": stock });
+    const changes = { "petal-orders": list, ["petal-cart:" + owner()]: [], "petal-haus-cart": [], "petal-stock": stock };
+    addStockNotifications(changes, previousStock, reserved.keys());
+    writeMany(changes);
     try { notify("Your order " + reference + " has been placed.", "order", reference); } catch {}
     return order;
   }
@@ -724,12 +773,14 @@ const PetalStore = (function () {
       order.owner,
     );
     if (status === "Cancelled" && order.reservedStock) {
-      const stock = read("petal-stock", {});
+      const previousStock = read("petal-stock", {});
+      const stock = { ...previousStock };
       for (const [id, count] of Object.entries(order.reservedStock)) {
         if (Number.isSafeInteger(count) && count > 0)
           stock[id] = productStock(id, stock) + count;
       }
       changes["petal-stock"] = stock;
+      addStockNotifications(changes, previousStock, Object.keys(order.reservedStock));
     }
     writeMany({ "petal-orders": list, ...changes });
   }

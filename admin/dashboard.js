@@ -80,7 +80,7 @@ function renderOrders() {
   const filtered = orders.filter(order => !orderFilter.value || order.status === orderFilter.value);
   orderList.replaceChildren();
   if (!filtered.length) {
-    showEmpty(orderList, orders.length ? "No orders match this status." : "No orders have been placed in this browser.");
+    showEmpty(orderList, orders.length ? "No orders match this status." : "No orders yet.");
     return;
   }
   for (const order of filtered) {
@@ -122,10 +122,11 @@ function renderInventory() {
   for (const product of PetalStore.addedProducts())
     inventory.set(product.id, { ...product, category: displayCategory(product.section) });
   const query = productFilter.value.trim().toLowerCase();
+  const categoryRows = new Map();
   let productCount = 0;
   let outOfStock = 0;
-  stockList.replaceChildren();
   for (const product of inventory.values()) {
+    if (!categoryRows.has(product.category)) categoryRows.set(product.category, []);
     if (PetalStore.isProductDeleted(product.id)) continue;
     productCount++;
     const display = PetalStore.productDetails(product);
@@ -172,11 +173,23 @@ function renderInventory() {
     }
     actions.append(buttons);
     row.append(name, element("td", display.price === undefined ? "Varies" : money.format(display.price)), stockCell, actions);
-    stockList.append(row);
+    categoryRows.get(product.category).push(row);
+  }
+  for (const group of Array.from(stockList.tBodies)) group.remove();
+  for (const [category, rows] of categoryRows) {
+    if (!rows.length) continue;
+    const heading = element("th", category);
+    heading.scope = "rowgroup";
+    heading.colSpan = 4;
+    const headingRow = element("tr");
+    headingRow.append(heading);
+    const group = element("tbody");
+    group.append(headingRow, ...rows);
+    stockList.append(group);
   }
   document.getElementById("out-of-stock-count").textContent = outOfStock;
   document.getElementById("product-count").textContent = productCount;
-  document.getElementById("stock-empty").hidden = !!stockList.childElementCount;
+  document.getElementById("stock-empty").hidden = !!stockList.tBodies.length;
 }
 
 function renderInquiries() {
@@ -185,7 +198,7 @@ function renderInquiries() {
   updatePendingCount("pending-inquiry-count", inquiries);
   const expanded = new Set(Array.from(inquiryList.querySelectorAll("details[open]"), row => row.dataset.inquiryId));
   inquiryList.replaceChildren();
-  if (!inquiries.length) showEmpty(inquiryList, "No inquiries have been saved in this browser.");
+  if (!inquiries.length) showEmpty(inquiryList, "No customer inquiries yet.");
   for (const inquiry of inquiries) {
     const { details, body } = record(inquiry.subject || inquiry.type || "Customer inquiry", displayDate(inquiry.date));
     details.dataset.inquiryId = inquiry.id || "";
@@ -225,7 +238,7 @@ function renderFeedback() {
   updatePendingCount("pending-feedback-count", reviews);
   const expanded = new Set(Array.from(feedbackList.querySelectorAll("details[open]"), row => row.dataset.reference));
   feedbackList.replaceChildren();
-  if (!reviews.length) showEmpty(feedbackList, "No customer feedback has been submitted in this browser.");
+  if (!reviews.length) showEmpty(feedbackList, "No customer feedback yet.");
   for (const review of reviews) {
     const { details, body } = record(review.name, [review.rating + "/5 stars", displayDate(review.date)].filter(Boolean).join(" · "));
     details.dataset.reference = review.reference;
@@ -378,10 +391,14 @@ editorForm.addEventListener("submit", async event => {
     });
     uploaded = null;
     editor.close();
+    if (!product) {
+      productFilter.value = "";
+      stockFilter.value = "";
+    }
     renderInventory();
     const rowButton = Array.from(stockList.querySelectorAll("[data-edit-product]")).find(button => button.dataset.editProduct === productId);
     (rowButton || addProductButton).focus();
-    announce(fields.name + (product ? " updated." : " added to the catalog."));
+    announce(fields.name + (product ? " updated." : " added to " + displayCategory(section) + "."));
   } catch (error) {
     if (uploaded) PetalStore.deleteMedia(uploaded.id).catch(() => {});
     document.getElementById("editor-error").textContent = error.message;

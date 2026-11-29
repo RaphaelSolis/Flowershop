@@ -7,14 +7,14 @@
     <title>The Petal Haus | Feedback</title>
     <link rel="stylesheet" href="styles.css?v=20261127-cream-backgrounds" />
     <link rel="stylesheet" href="design-spec.css?v=20261129-feedback" />
-    <link rel="stylesheet" href="layout.css?v=20261129-feedback-rating" />
+    <link rel="stylesheet" href="layout.css?v=20261129-feedback-attachments" />
     <script src="settings.js?v=20261122-instructions-final" defer></script>
     <script src="products.js?v=20261124-outputs" defer></script>
     <script src="store.js?v=20261129-review-media" defer></script>
     <script src="app.js?v=20261129-navigation-reviews" defer></script>
     <script src="shop.js?v=20261127-product-deletion" defer></script>
     <script src="customize.js?v=20261127-admin-storefront" defer></script>
-    <script src="pages.js?v=20261129-review-media" defer></script>
+    <script src="pages.js?v=20261129-feedback-attachments" defer></script>
   </head>
   <body data-page="feedback">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -152,18 +152,19 @@
           <p class="page-intro">Your feedback helps others make informed decisions</p>
           <form id="review-form" class="standard-form narrow-form" novalidate>
             <div class="form-two-columns">
-              <label>Your Name;<input name="reviewName" placeholder="Juan Dela Cruz" autocomplete="name" maxlength="100" required /></label>
-              <div class="review-email-field"><div class="review-email-heading"><label for="review-email">Your Email;</label><label class="checkbox-label anonymous-toggle"><input type="checkbox" name="anonymous" />Anonymous</label></div><input id="review-email" name="reviewEmail" type="email" placeholder="juandelacruz@gmail.com" autocomplete="email" maxlength="150" required /></div>
+              <label>Your Name:<input name="reviewName" placeholder="Juan Dela Cruz" autocomplete="name" maxlength="100" required /></label>
+              <div class="review-email-field"><div class="review-email-heading"><label for="review-email">Your Email:</label><label class="checkbox-label anonymous-toggle"><input type="checkbox" name="anonymous" />Anonymous</label></div><input id="review-email" name="reviewEmail" type="email" placeholder="juandelacruz@gmail.com" autocomplete="email" maxlength="150" required /></div>
             </div>
-            <fieldset class="review-rating"><legend>Rating;</legend><div class="rating-stars" role="radiogroup" aria-label="Rating"><label class="rating-star"><input type="radio" name="rating" value="1" required /><span aria-hidden="true">★</span><span class="sr-only">1 star</span></label><label class="rating-star"><input type="radio" name="rating" value="2" required /><span aria-hidden="true">★</span><span class="sr-only">2 stars</span></label><label class="rating-star"><input type="radio" name="rating" value="3" required /><span aria-hidden="true">★</span><span class="sr-only">3 stars</span></label><label class="rating-star"><input type="radio" name="rating" value="4" required /><span aria-hidden="true">★</span><span class="sr-only">4 stars</span></label><label class="rating-star"><input type="radio" name="rating" value="5" required /><span aria-hidden="true">★</span><span class="sr-only">5 stars</span></label></div></fieldset>
+            <fieldset class="review-rating"><legend>Rating:</legend><div class="rating-stars" role="radiogroup" aria-label="Rating"><label class="rating-star"><input type="radio" name="rating" value="1" required /><span aria-hidden="true">★</span><span class="sr-only">1 star</span></label><label class="rating-star"><input type="radio" name="rating" value="2" required /><span aria-hidden="true">★</span><span class="sr-only">2 stars</span></label><label class="rating-star"><input type="radio" name="rating" value="3" required /><span aria-hidden="true">★</span><span class="sr-only">3 stars</span></label><label class="rating-star"><input type="radio" name="rating" value="4" required /><span aria-hidden="true">★</span><span class="sr-only">4 stars</span></label><label class="rating-star"><input type="radio" name="rating" value="5" required /><span aria-hidden="true">★</span><span class="sr-only">5 stars</span></label></div></fieldset>
             <p class="review-helper" id="review-rating-value" aria-live="polite">Choose a star rating</p>
-            <label>Your Review;<textarea name="message" id="review-message" placeholder="Tell us about your experience with the product…" maxlength="1000" aria-describedby="review-character-count" required></textarea></label>
+            <label>Your Review:<textarea name="message" id="review-message" placeholder="Tell us about your experience with the product…" maxlength="1000" aria-describedby="review-character-count" required></textarea></label>
             <p class="review-helper" id="review-character-count">0/1000 characters</p>
             <div class="review-attachment">
               <label>Add product photos or videos (optional)
                 <input type="file" name="attachments" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" aria-describedby="review-attachment-help" multiple />
               </label>
               <p id="review-attachment-help">Choose up to 5 files. JPG, PNG, or WebP photos can be up to 10 MB each. MP4 or WebM videos can be up to 40 MB each. Choosing new files replaces any current attachments.</p>
+              <ul class="review-selected-files" id="review-selected-files" aria-label="Selected photos and videos" hidden></ul>
               <label class="checkbox-label" id="review-remove-attachments" hidden><input type="checkbox" name="removeAttachments" /> Remove current attachments</label>
             </div>
             <label class="review-order-choice">Your order<select name="reference" id="review-order" required></select></label>

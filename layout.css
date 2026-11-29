@@ -338,6 +338,10 @@ body[data-page='about'] .about-page > p, .team-grid p { text-align: justify; }
 .review-attachment { display: grid; gap: 8px; }
 #review-form .review-attachment input[type="file"] { width: 100%; min-width: 0; margin-top: 8px; font-size: 16px; }
 #review-attachment-help { font: 400 14px/1.5 Montserrat, sans-serif; }
+.review-selected-files { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; font: 400 14px/1.5 Montserrat, sans-serif; }
+.review-selected-files li { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.review-selected-files span { min-width: 0; overflow-wrap: anywhere; }
+.review-selected-files .text-button { flex: none; min-height: 44px; }
 .review-media { display: block; width: min(100%, 520px); max-height: 420px; object-fit: contain; margin: 12px 0; border-radius: 12px; }
 .shop-reply { padding: 12px; margin-top: 12px; border-left: 3px solid var(--green); background: var(--input-yellow); color: var(--green); }
 .review-card .shop-reply { width: fit-content; max-width: min(100%, 620px); padding: 10px 12px; border: 1px solid var(--green); border-radius: 10px; background: transparent; font: 400 14px/1.5 Montserrat, sans-serif; }

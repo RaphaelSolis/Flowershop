@@ -405,10 +405,45 @@ function submitInquiry(event) {
 }
 let editingReviewReference = "";
 let reviewSaving = false;
+function renderReviewAttachments(input) {
+  const list = document.getElementById("review-selected-files");
+  const rows = Array.from(input.files, (file, index) => {
+    const row = document.createElement("li");
+    const name = document.createElement("span");
+    name.textContent = file.name;
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "text-button";
+    remove.dataset.removeReviewAttachment = String(index);
+    remove.textContent = "Remove";
+    remove.setAttribute("aria-label", "Remove " + file.name);
+    row.append(name, remove);
+    return row;
+  });
+  list.replaceChildren(...rows);
+  list.hidden = !rows.length;
+  return list;
+}
+function removeReviewAttachment(button) {
+  if (reviewSaving) return;
+  const input = button.form.elements.namedItem("attachments");
+  const index = Number(button.dataset.removeReviewAttachment);
+  const files = Array.from(input.files);
+  files.splice(index, 1);
+  const selection = new DataTransfer();
+  for (const file of files) selection.items.add(file);
+  input.files = selection.files;
+  const list = renderReviewAttachments(input);
+  const next = list.children[Math.min(index, list.childElementCount - 1)]?.querySelector("button");
+  (next || input).focus();
+}
 function resetReviewForm() {
   const form = document.getElementById("review-form");
   editingReviewReference = "";
   form.reset();
+  const attachmentInput = form.elements.namedItem("attachments");
+  attachmentInput.value = "";
+  renderReviewAttachments(attachmentInput);
   document.getElementById("review-remove-attachments").hidden = true;
   const user = PetalStore.session();
   if (user) {
@@ -427,7 +462,9 @@ function beginReviewEdit(reference) {
   form.elements.namedItem("reviewName").value = (review.anonymous ?? review.name === "Anonymous Person") ? PetalStore.session().name : review.name;
   form.elements.namedItem("reviewEmail").value = PetalStore.session().email;
   form.elements.namedItem("message").value = review.message;
-  form.elements.namedItem("attachments").value = "";
+  const attachmentInput = form.elements.namedItem("attachments");
+  attachmentInput.value = "";
+  renderReviewAttachments(attachmentInput);
   form.elements.namedItem("removeAttachments").checked = false;
   document.getElementById("review-remove-attachments").hidden = !PetalStore.reviewAttachments(review).length;
   form.elements.namedItem("anonymous").checked = review.anonymous ?? review.name === "Anonymous Person";
@@ -594,6 +631,8 @@ document.addEventListener("click", function (event) {
   } else if (button.hasAttribute("data-cancel-review-edit")) {
     resetReviewForm();
     document.getElementById("review-status").textContent = "Review editing cancelled.";
+  } else if (button.hasAttribute("data-remove-review-attachment")) {
+    removeReviewAttachment(button);
   } else if (button.hasAttribute("data-cart-adjust")) {
     const input = button.closest("[data-line-id]").querySelector("[data-line-quantity]");
     input.value = boundedQuantity(Number(input.value) + Number(button.dataset.cartAdjust), 1, 99);
@@ -763,7 +802,7 @@ function persistProfilePhoto(photo, userId) {
   try {
     PetalStore.writeMany({ "petal-profiles": profiles, "petal-session": user });
   } catch (error) {
-    throw new Error("There is not enough browser storage to save this photo. Please choose a smaller photo.");
+    throw new Error("Could not save the photo. Try a smaller file.");
   }
   refreshAccountUI();
 }
@@ -858,6 +897,7 @@ document.addEventListener("input", function (event) {
 });
 document.addEventListener("change", function (event) {
   if (event.target.closest("#review-form")) updateReviewPresentation();
+  if (event.target.name === "attachments" && event.target.form?.id === "review-form") renderReviewAttachments(event.target);
   if (event.target.id === "profile-photo-input") changeProfilePhoto(event.target.files[0]);
 });
 document.addEventListener("submit", function (event) {
@@ -874,8 +914,8 @@ function showProfileTab(tab) {
     document.getElementById("security-account-note").textContent = !user?.passwordRecord
       ? "Set a password in Change Password first, then add your recovery questions here."
       : hasAccountRecovery(user)
-        ? "Security questions are set. Enter your current password and two new answers to replace them. Recovery works in this browser on this website address."
-        : "Add security questions now so you can reset a forgotten password in this browser on this website address.";
+        ? "Security questions are set. Enter your current password and two new answers to replace them."
+        : "Add security questions so you can reset a forgotten password.";
   }
   if (tab === "password") {
     const hasPassword = !!PetalStore.session()?.passwordRecord;

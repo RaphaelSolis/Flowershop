@@ -102,7 +102,7 @@ function initializePasswordRecovery(form) {
     if (!form.reportValidity() || !passwordsValid) return;
     if (!profile) {
       const found = PetalStore.read("petal-profiles", []).find(item => item.email.toLowerCase() === email.value.trim().toLowerCase());
-      if (!found) { status.textContent = "No account found in this browser. Use the browser and website address where you created your account."; return; }
+      if (!found) { status.textContent = "No account found for that email. Check the address and try again."; return; }
       if (!hasAccountRecovery(found)) {
         status.textContent = "This account has no security questions yet. If you know your password, sign in and open Profile → Security Questions to set them up. Questions cannot be added from this reset page.";
         return;

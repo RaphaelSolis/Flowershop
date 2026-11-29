@@ -4,10 +4,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Admin dashboard | The Petal Haus</title>
-    <link rel="stylesheet" href="/admin/dashboard.css">
+    <link rel="stylesheet" href="/admin/dashboard.css?v=20261129-inventory">
     <script src="/settings.js" defer></script>
     <script src="/products.js" defer></script>
-    <script src="/store.js?v=20261129-review-media" defer></script>
+    <script src="/store.js?v=20261129-ui-copy" defer></script>
     <script src="/admin/dashboard.js" defer></script>
   </head>
   <body>
@@ -64,9 +64,8 @@
           <button id="add-product" type="button">Add product</button>
         </div>
         <div class="table-wrap">
-          <table>
+          <table id="stock-list">
             <thead><tr><th scope="col">Product</th><th scope="col">Price</th><th scope="col">Stock left</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
-            <tbody id="stock-list"></tbody>
           </table>
         </div>
         <p id="stock-empty" class="empty" hidden>No matching products.</p>
