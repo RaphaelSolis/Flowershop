@@ -12,6 +12,9 @@ body {
   margin: 0px;
   font-family: "GaramondCustom", Garamond, serif;
 }
+body.login-page {
+  --account-background: #fcf5b7;
+}
 .wrapper {
   position: relative;
   width: 1000px;
@@ -50,6 +53,9 @@ body {
   border-top-right-radius: 42px;
   border-bottom-right-radius: 42px;
   color: #4b7733;
+}
+.login-page .card {
+  background-color: #fff;
 }
 h1 {
   font-size: 50px;
