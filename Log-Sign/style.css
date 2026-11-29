@@ -4,7 +4,7 @@
 }
 
 :root {
-  --account-background: #fcf5b7;
+  --account-background: #fffde9;
 }
 
 body {
@@ -43,7 +43,7 @@ body {
   width: 424px;
   height: 534px;
   padding: 20px;
-  background-color: #fff;
+  background-color: var(--account-background);
   border: 3px solid #4b7733;
   border-top-left-radius: 0px;
   border-bottom-left-radius: 0px;
