@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <!-- PAGE SETUP: browser title, fonts/styles, and button behavior. -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#577438" />
@@ -10,25 +9,20 @@
       content="The Petal Haus — flowers for every story and every occasion. Explore our blooms or create your own bouquet."
     />
     <title>The Petal Haus | Shop by Occasions</title>
-    <!-- styles.css?v=20261118-audit-fixes controls colors, fonts, spacing, and phone layouts. -->
     <link rel="stylesheet" href="styles.css?v=20261127-cream-backgrounds" />
     <link rel="stylesheet" href="design-spec.css?v=20261127-cream-backgrounds" />
-    <link rel="stylesheet" href="layout.css?v=20261128-white-header-footer" />
-    <!-- defer means: finish reading this HTML before running app.js?v=20261118-audit-fixes. -->
-    <!-- products.js loads the price list first; app.js?v=20261118-audit-fixes then makes buttons work. -->
+    <link rel="stylesheet" href="layout.css?v=20261129-footer-alignment" />
     <script src="settings.js?v=20261122-instructions-final" defer></script>
     <script src="products.js?v=20261124-outputs" defer></script>
     <script src="store.js?v=20261127-product-deletion" defer></script>
-    <script src="app.js?v=20261127-product-deletion" defer></script>
+    <script src="app.js?v=20261129-navigation-reviews" defer></script>
     <script src="shop.js?v=20261127-product-deletion" defer></script>
     <script src="customize.js?v=20261127-admin-storefront" defer></script>
     <script src="pages.js?v=20261127-product-deletion" defer></script>
   </head>
   <body data-page="occasions">
     <a class="skip-link" href="#main">Skip to content</a>
-    <!-- PAGE CONTENT: edit the visible words and photos below. -->
     <div id="site">
-      <!-- 1. TOP MENU: logo, page links, search, cart, and phone menu. -->
       <header class="site-header">
         <div class="header-layout">
         <a href="index.html" class="brand" aria-label="The Petal Haus home">
@@ -124,9 +118,7 @@
         </button>
         </div>
       </header>
-      <!-- 2. MAIN PAGE: each HTML file has its own content here. -->
       <main id="main">
-        <!-- FLOWER BANNER: edit the greeting, heading, tagline, and photo here. -->
         <section class="hero hero-occasions" aria-labelledby="hero-title">
           <div class="hero-layout">
           <picture class="hero-photo">
@@ -184,7 +176,6 @@
             <a href="cart.html" data-cart="" class="pill">MY CART</a>
           </div>
         </section>
-        <!-- PRODUCT LISTS: photos and Add to Cart buttons. app.js?v=20261118-audit-fixes stores cart prices. -->
         <div class="catalog">
           <button hidden data-show-all="" type="button" class="pill green" id="show-all-sections">
             SHOW ALL SECTIONS
@@ -1405,8 +1396,6 @@
           </section>
         </div>
       </main>
-      <!-- 3. FOOTER: menu, address, phone, social links, and FAQs.
-This footer is copied into each storefront page. Edit each copy for a site-wide change. -->
       <footer class="site-footer">
         <div class="footer-layout">
         <div class="footer-left">
@@ -1512,7 +1501,6 @@ This footer is copied into each storefront page. Edit each copy for a site-wide 
         </div>
         </div>
       </footer>
-      <!-- 4. POP-UP WINDOWS: hidden until Search, Cart, or another button opens them. -->
 
       <dialog class="site-dialog" id="search-dialog" aria-labelledby="search-title">
         <div class="dialog-heading">
@@ -1534,9 +1522,7 @@ This footer is copied into each storefront page. Edit each copy for a site-wide 
         <div class="search-results" id="search-results" aria-live="polite"></div>
       </dialog>
 
-      <!-- This small message appears briefly after adding an item to the cart. -->
 
-      <!-- PRODUCT OPTIONS: shop products, gift variants, and customization add-ons. -->
       <dialog
         class="site-dialog product-options-dialog"
         id="product-options-dialog"
@@ -1555,7 +1541,6 @@ This footer is copied into each storefront page. Edit each copy for a site-wide 
         </div>
         <form id="product-options-form"></form>
       </dialog>
-      <!-- SUCCESS MESSAGE: appears after a selection has actually been saved. -->
       <dialog class="site-dialog" id="success-dialog" aria-labelledby="success-title">
         <div class="success-check" aria-hidden="true">✓</div>
         <div class="dialog-heading">

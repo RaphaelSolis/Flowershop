@@ -1,7 +1,4 @@
 "use strict";
-/* DEDICATED PAGES
-   Cart → checkout → saved receipt.
-   Feedback checks for a placed order belonging to the signed-in customer. */
 function formValue(form, name) {
   return form.elements.namedItem(name)?.value?.trim() || "";
 }
@@ -412,7 +409,7 @@ function resetReviewForm() {
   const form = document.getElementById("review-form");
   editingReviewReference = "";
   form.reset();
-  document.getElementById("review-remove-attachment").hidden = true;
+  document.getElementById("review-remove-attachments").hidden = true;
   const user = PetalStore.session();
   if (user) {
     form.elements.namedItem("reviewName").value = user.name;
@@ -430,9 +427,9 @@ function beginReviewEdit(reference) {
   form.elements.namedItem("reviewName").value = (review.anonymous ?? review.name === "Anonymous Person") ? PetalStore.session().name : review.name;
   form.elements.namedItem("reviewEmail").value = PetalStore.session().email;
   form.elements.namedItem("message").value = review.message;
-  form.elements.namedItem("attachment").value = "";
-  form.elements.namedItem("removeAttachment").checked = false;
-  document.getElementById("review-remove-attachment").hidden = !review.attachment;
+  form.elements.namedItem("attachments").value = "";
+  form.elements.namedItem("removeAttachments").checked = false;
+  document.getElementById("review-remove-attachments").hidden = !PetalStore.reviewAttachments(review).length;
   form.elements.namedItem("anonymous").checked = review.anonymous ?? review.name === "Anonymous Person";
   for (const input of form.querySelectorAll('[name="rating"]')) input.checked = Number(input.value) === review.rating;
   status.textContent = "";
@@ -516,28 +513,36 @@ async function submitBuyerReview(event) {
   const message = formValue(form, "message");
   const owner = PetalStore.owner();
   const display = { name: formValue(form, "reviewName"), anonymous: form.elements.namedItem("anonymous").checked };
-  const file = form.elements.namedItem("attachment").files[0];
-  const removeAttachment = form.elements.namedItem("removeAttachment").checked;
-  let uploaded;
+  const attachmentInput = form.elements.namedItem("attachments");
+  const files = Array.from(attachmentInput.files);
+  const replaceAttachments = files.length > 0 || form.elements.namedItem("removeAttachments").checked;
+  if (files.length > PetalStore.maxReviewAttachments) {
+    status.textContent = "Choose up to " + PetalStore.maxReviewAttachments + " photos or videos per review.";
+    attachmentInput.focus();
+    return;
+  }
+  let uploaded = [];
   reviewSaving = submit.disabled = true;
   try {
-    if (file) uploaded = await PetalStore.saveMedia(file);
-    if (uploaded || removeAttachment) display.attachment = uploaded || null;
-    await PetalStore.withInventoryLock(() => {
+    for (const file of files) uploaded.push(await PetalStore.saveMedia(file));
+    if (replaceAttachments) display.attachments = uploaded;
+    const previous = await PetalStore.withInventoryLock(() => {
       if (owner !== PetalStore.owner()) throw new Error("Your sign-in changed. Please submit the review again.");
-      const previous = editing && PetalStore.editableReview(reference)?.attachment;
+      const oldAttachments = editing && replaceAttachments
+        ? PetalStore.reviewAttachments(PetalStore.editableReview(reference)) : [];
       const saveReview = editing ? PetalStore.updateReview : PetalStore.submitReview;
       saveReview(reference, rating, message, display);
-      if (previous && display.attachment !== undefined) PetalStore.deleteMedia(previous.id).catch(() => {});
+      return oldAttachments;
     });
-    uploaded = null;
+    uploaded = [];
+    await Promise.allSettled(previous.map(({ id }) => PetalStore.deleteMedia(id)));
     status.textContent = editing ? "Your review changes are now displayed below." : "Your review is now displayed below.";
     resetReviewForm();
     renderPublicReviews();
     refreshCartUI();
     showSuccess(editing ? "Successfully updated your review!" : "Successfully submitted your review!", "#published-reviews", "VIEW REVIEWS");
   } catch (error) {
-    if (uploaded) PetalStore.deleteMedia(uploaded.id).catch(() => {});
+    await Promise.allSettled(uploaded.map(({ id }) => PetalStore.deleteMedia(id)));
     status.textContent = error.message;
   } finally {
     reviewSaving = submit.disabled = false;
@@ -652,7 +657,6 @@ document.addEventListener("click", function (event) {
   try { PetalStore.write("petal-recent-searches:" + PetalStore.owner(), []); renderRecentSearches(); }
   catch (error) { toast(error.message); }
 });
-// Search suggestions and recent searches are shared by the page and popup.
 function renderRecentSearches() {
   const stored = PetalStore.read("petal-recent-searches:" + PetalStore.owner(), []);
   const queries = Array.isArray(stored) ? stored.filter(query => typeof query === "string").slice(0, 6) : [];

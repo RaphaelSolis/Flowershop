@@ -1,6 +1,4 @@
 "use strict";
-/* Demo card entry. Never pass full card details to the store or browser storage.
-   Live payments require a payment gateway with hosted/tokenized card fields. */
 function checkoutCardBrand(number) {
   if (/^4(?:[0-9]{12}|[0-9]{15}|[0-9]{18})$/.test(number)) return "Visa";
   const prefix = Number(number.slice(0, 4));
@@ -170,7 +168,6 @@ function initializeCheckoutPayment() {
     document.getElementById("card-payment-summary").hidden = false;
     closeDialog(document.getElementById("card-entry-dialog"));
   });
-  // Also clear values kept in the browser's back/forward page cache.
   window.addEventListener("pagehide", clearCheckoutCardDetails);
   window.addEventListener("pageshow", updateCheckoutPayment);
 }

@@ -234,8 +234,7 @@ function renderFeedback() {
     const message = element("p", review.message);
     message.className = "record-message";
     body.append(message);
-    const media = PetalStore.reviewMedia(review.attachment);
-    if (media) body.append(media);
+    body.append(...PetalStore.reviewAttachments(review).map(PetalStore.reviewMedia).filter(Boolean));
     replyControls(body, review, "review", review.reference);
     feedbackList.append(details);
   }

@@ -4,12 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>The Petal Haus | Log In</title>
-    <link rel="stylesheet" href="style.css?v=20261128-account-background" />
+    <link rel="stylesheet" href="style.css?v=20261129-login-links" />
+    <link rel="stylesheet" href="../password-toggle.css" />
+    <script src="../password-toggle.js" defer></script>
     <script src="../settings.js?v=20261122-instructions-final" defer></script>
     <script src="../products.js?v=20261124-outputs" defer></script>
     <script src="../store.js?v=20261127-product-deletion" defer></script>
     <script src="../security-questions.js?v=20261122-password-recovery" defer></script>
-    <script src="../account.js?v=20261127-admin-storefront" defer></script>
+    <script src="../account.js?v=20261129-customer-login" defer></script>
   </head>
 
   <body>
@@ -34,8 +36,8 @@
           We are delighted to meet you! Please login or register to continue.
         </p>
         <p id="account-status" role="status"></p>
-        <form id="login-form" method="POST" action="../index.html" data-admin-login="/admin/login">
-          <label id="account-identifier-label" for="account-email">Email:</label>
+        <form id="login-form" method="POST" action="../index.html">
+          <label for="account-email">Email:</label>
           <input
             autocomplete="email"
             id="account-email"
@@ -45,14 +47,15 @@
             required
           />
           <label for="account-password">Password:</label>
-          <div class="password-field"><input
+          <input
             autocomplete="current-password"
             id="account-password"
             class="field"
             type="password"
             name="password"
+            data-visibility-toggle="password"
             required
-          /><button class="password-toggle" type="button" data-password-toggle="account-password" aria-controls="account-password" aria-label="Show password" aria-pressed="false" title="Show password"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="m3 3 18 18"/></svg></button></div>
+          />
           <a class="forgot" href="ForgotPassword.html">Forgotten Password?</a>
           <input class="button" type="submit" value="LOG IN" />
         </form>
@@ -60,6 +63,10 @@
           Don't have an account here?
           <a href="SignUp.html">Sign up here.</a>
         </p>
+        <div class="login-links">
+          <a class="button" href="../admin/login.html">Admin Login</a>
+          <a class="button" href="../index.html">Back to Home</a>
+        </div>
       </div>
     </div>
   </body>

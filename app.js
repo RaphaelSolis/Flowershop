@@ -1,8 +1,4 @@
 "use strict";
-/* COMMON PAGE BEHAVIOR
-   products.js = prices; store.js = saved records; app.js = menus and the home gallery.
-   shop.js handles product options. customize.js handles bouquet choices.
-   pages.js handles cart, checkout, receipt, contact, feedback, and notifications. */
 const page = document.body.dataset.page;
 
 function money(value) {
@@ -145,9 +141,9 @@ function renderPublicReviews() {
       })
       .join("") + publicReviewTemplates.get(container);
     for (const review of reviews) {
-      const media = PetalStore.reviewMedia(review.attachment);
-      const card = document.getElementById("review-" + review.reference);
-      if (media && card) card.querySelector(".review-stars + p").after(media);
+      const media = PetalStore.reviewAttachments(review).map(PetalStore.reviewMedia).filter(Boolean);
+      const message = document.getElementById("review-" + review.reference)?.querySelector(".review-stars + p");
+      message?.after(...media);
     }
   }
 }
@@ -270,7 +266,6 @@ function startWebsite() {
 }
 document.addEventListener("DOMContentLoaded", startWebsite);
 
-// HOME PHOTO MARQUEE
 function initializeGalleryMarquee() {
   const gallery = document.querySelector("[data-gallery-marquee]");
   if (!gallery || gallery.dataset.initialized) return;
@@ -335,9 +330,8 @@ function initializeGalleryMarquee() {
   updatePlayback();
 }
 
-// A shared indicator slides to the selected navigation tab, including the cart.
 function initializeNavigation() {
-  for (const link of document.querySelectorAll(".footer-menu a")) {
+  for (const link of document.querySelectorAll(".footer-menu a, .site-header .shop-dropdown a")) {
     const current = (page === "home" ? "index" : page) + ".html";
     const active = link.getAttribute("href") === current;
     link.classList.toggle("active", active);

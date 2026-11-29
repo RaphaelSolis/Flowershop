@@ -1,7 +1,4 @@
 "use strict";
-/* CUSTOM BOUQUET: choose several flowers, with a separate stem quantity for each.
-   Exactly one wrapping mode is selected: a style OR a plain color.
-   Add-ons keep their own quantity, pack size, flavor, scent, or letter. */
 const customization = {
   replaceId: "",
   quantity: 1,

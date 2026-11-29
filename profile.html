@@ -7,11 +7,13 @@
     <title>The Petal Haus | My Profile</title>
     <link rel="stylesheet" href="styles.css?v=20261127-cream-backgrounds" />
     <link rel="stylesheet" href="design-spec.css?v=20261127-cream-backgrounds" />
-    <link rel="stylesheet" href="layout.css?v=20261128-white-header-footer" />
+    <link rel="stylesheet" href="layout.css?v=20261129-footer-alignment" />
+    <link rel="stylesheet" href="password-toggle.css" />
+    <script src="password-toggle.js" defer></script>
     <script src="settings.js?v=20261122-instructions-final" defer></script>
     <script src="products.js?v=20261124-outputs" defer></script>
     <script src="store.js?v=20261127-product-deletion" defer></script>
-    <script src="app.js?v=20261127-product-deletion" defer></script>
+    <script src="app.js?v=20261129-navigation-reviews" defer></script>
     <script src="shop.js?v=20261127-product-deletion" defer></script>
     <script src="customize.js?v=20261127-admin-storefront" defer></script>
     <script src="security-questions.js?v=20261122-password-recovery" defer></script>
@@ -158,9 +160,18 @@
               <div class="profile-card-header"><h2>CHANGE PASSWORD</h2></div>
               <p id="password-account-note"></p>
               <form id="profile-password-form" class="standard-form">
-                <label id="current-password-field">Current Password<input type="password" name="currentPassword" autocomplete="current-password" required /></label>
-                <label>New Password<input type="password" name="newPassword" autocomplete="new-password" pattern="(?=.*\p{Lu})(?=.*[^\p{L}\p{N}\s]).{8,128}" title="Use at least 8 characters, one uppercase letter, and one special character." minlength="8" maxlength="128" required /></label>
-                <label>Confirm New Password<input type="password" name="confirmPassword" autocomplete="new-password" minlength="8" maxlength="128" required /></label>
+                <div class="password-form-field" id="current-password-field">
+                  <label for="profile-current-password">Current Password</label>
+                  <input id="profile-current-password" type="password" name="currentPassword" autocomplete="current-password" data-visibility-toggle="password" required />
+                </div>
+                <div class="password-form-field">
+                  <label for="profile-new-password">New Password</label>
+                  <input id="profile-new-password" type="password" name="newPassword" autocomplete="new-password" pattern="(?=.*\p{Lu})(?=.*[^\p{L}\p{N}\s]).{8,128}" title="Use at least 8 characters, one uppercase letter, and one special character." minlength="8" maxlength="128" data-visibility-toggle="password" required />
+                </div>
+                <div class="password-form-field">
+                  <label for="profile-confirm-password">Confirm New Password</label>
+                  <input id="profile-confirm-password" type="password" name="confirmPassword" autocomplete="new-password" minlength="8" maxlength="128" data-visibility-toggle="password" required />
+                </div>
                 <p>Use at least 8 characters, one uppercase letter, and one special character.</p><button class="pill" type="submit">SAVE PASSWORD</button>
                 <p id="password-status" role="status"></p>
               </form>
@@ -180,7 +191,7 @@
                 <input id="profile-custom-1" class="field" name="customQuestion1" type="text" minlength="10" maxlength="160" disabled />
               </div>
               <label for="profile-answer-1">Your answer 1:</label>
-              <input id="profile-answer-1" class="field" name="securityAnswer1" type="password" autocomplete="off" maxlength="128" data-security-answer required />
+              <input id="profile-answer-1" class="field" name="securityAnswer1" type="password" autocomplete="off" maxlength="128" data-security-answer data-visibility-toggle="answer" required />
             </div>
             <div data-security-question>
               <label for="profile-question-2">Security question 2:</label>
@@ -190,7 +201,7 @@
                 <input id="profile-custom-2" class="field" name="customQuestion2" type="text" minlength="10" maxlength="160" disabled />
               </div>
               <label for="profile-answer-2">Your answer 2:</label>
-              <input id="profile-answer-2" class="field" name="securityAnswer2" type="password" autocomplete="off" maxlength="128" data-security-answer required />
+              <input id="profile-answer-2" class="field" name="securityAnswer2" type="password" autocomplete="off" maxlength="128" data-security-answer data-visibility-toggle="answer" required />
             </div>
             <p class="field-error" data-security-error role="status"></p>
           </fieldset>
@@ -330,7 +341,6 @@
         <h2>RECENT SEARCHES</h2><div class="search-tags" data-recent-searches=""></div><h2>SUGGESTIONS</h2><div class="search-tags"><button type="button" data-search-query="Rose">ROSE</button><button type="button" data-search-query="Sunflower">SUNFLOWER</button><button type="button" data-search-query="Bouquet">BOUQUET</button><button type="button" data-search-query="Birthday">BIRTHDAY</button></div><a href="search.html">Open search page</a>
         <div class="search-results" id="search-results" aria-live="polite"></div>
       </dialog>
-      <!-- PRODUCT OPTIONS: shop products, gift variants, and customization add-ons. -->
       <dialog
         class="site-dialog product-options-dialog"
         id="product-options-dialog"
@@ -349,7 +359,6 @@
         </div>
         <form id="product-options-form"></form>
       </dialog>
-      <!-- SUCCESS MESSAGE: appears after a selection has actually been saved. -->
       <dialog class="site-dialog" id="success-dialog" aria-labelledby="success-title">
         <div class="success-check" aria-hidden="true">✓</div>
         <div class="dialog-heading">

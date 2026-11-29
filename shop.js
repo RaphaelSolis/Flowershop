@@ -1,6 +1,4 @@
 "use strict";
-/* PRODUCT OPTIONS: the same form is used by shop products, cart edits, and add-ons.
-   It calculates the unit price first, then multiplies by the selected quantity. */
 let productSelection = null;
 function stockLabel(productId) {
   const count = PetalStore.stockLeft(productId);
@@ -304,7 +302,6 @@ function searchProducts(inputId = "search-input", resultsId = "search-results") 
     results.innerHTML = "<p>No products found for “" + escapeHTML(query) + "”.</p>";
   loadProductPhotos(results);
 }
-// One complete catalog, using the same products and option forms as the shop pages.
 const catalogCategoryLabels = {
   flower: "Flowers", bouquet: "Bouquets", "new-arrival": "New Arrivals",
   "best-sellers": "Best Sellers", "potted-flowers": "Potted Flowers", gifts: "Gifts",

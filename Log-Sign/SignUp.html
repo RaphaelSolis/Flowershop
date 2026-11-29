@@ -4,12 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>The Petal Haus | Sign Up</title>
-    <link rel="stylesheet" href="style.css?v=20261128-account-background" />
+    <link rel="stylesheet" href="style.css?v=20261129-white-account-panels" />
+    <link rel="stylesheet" href="../password-toggle.css" />
+    <script src="../password-toggle.js" defer></script>
     <script src="../settings.js?v=20261122-instructions-final" defer></script>
     <script src="../products.js?v=20261124-outputs" defer></script>
     <script src="../store.js?v=20261127-product-deletion" defer></script>
     <script src="../security-questions.js?v=20261122-password-recovery" defer></script>
-    <script src="../account.js?v=20261127-admin-storefront" defer></script>
+    <script src="../account.js?v=20261129-customer-login" defer></script>
   </head>
 
   <body>
@@ -67,34 +69,36 @@
             required
           />
           <label for="account-password">Enter your password:</label>
-          <div class="password-field"><input
+          <input
             autocomplete="new-password"
             id="account-password"
             class="field"
             type="password"
             name="password"
+            data-visibility-toggle="password"
             minlength="8"
             maxlength="128"
             pattern="(?=.*\p{Lu})(?=.*[^\p{L}\p{N}\s]).{8,128}"
             aria-describedby="password-requirements"
             title="Use at least 8 characters, one uppercase letter, and one special character."
             required
-          /><button class="password-toggle" type="button" data-password-toggle="account-password" aria-controls="account-password" aria-label="Show password" aria-pressed="false" title="Show password"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="m3 3 18 18"/></svg></button></div>
+          />
           <p id="password-requirements" class="password-help">
             Use at least 8 characters, one uppercase letter, and one special character (for example, !, @, or #).
           </p>
           <label for="account-confirm-password">Confirm your password:</label>
-          <div class="password-field"><input
+          <input
             autocomplete="new-password"
             id="account-confirm-password"
             class="field"
             type="password"
             name="confirmPassword"
+            data-visibility-toggle="password"
             minlength="8"
             maxlength="128"
             aria-describedby="password-confirm-error"
             required
-          /><button class="password-toggle" type="button" data-password-toggle="account-confirm-password" aria-controls="account-confirm-password" aria-label="Show password" aria-pressed="false" title="Show password"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="m3 3 18 18"/></svg></button></div>
+          />
           <p id="password-confirm-error" class="field-error" role="status"></p>
           <label for="account-mobile">Enter your mobile number:</label>
           <input
@@ -116,7 +120,7 @@
                 <input id="signup-custom-1" class="field" name="customQuestion1" type="text" minlength="10" maxlength="160" disabled />
               </div>
               <label for="signup-answer-1">Your answer 1:</label>
-              <input id="signup-answer-1" class="field" name="securityAnswer1" type="password" autocomplete="off" maxlength="128" data-security-answer required />
+              <input id="signup-answer-1" class="field" name="securityAnswer1" type="password" autocomplete="off" maxlength="128" data-security-answer data-visibility-toggle="answer" required />
             </div>
             <div data-security-question>
               <label for="signup-question-2">Security question 2:</label>
@@ -126,7 +130,7 @@
                 <input id="signup-custom-2" class="field" name="customQuestion2" type="text" minlength="10" maxlength="160" disabled />
               </div>
               <label for="signup-answer-2">Your answer 2:</label>
-              <input id="signup-answer-2" class="field" name="securityAnswer2" type="password" autocomplete="off" maxlength="128" data-security-answer required />
+              <input id="signup-answer-2" class="field" name="securityAnswer2" type="password" autocomplete="off" maxlength="128" data-security-answer data-visibility-toggle="answer" required />
             </div>
             <p class="field-error" data-security-error role="status"></p>
           </fieldset>

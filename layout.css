@@ -1,4 +1,3 @@
-/* Responsive containers preserve the original desktop artwork and proportions. */
 :root { --layout-width: 1404px; }
 #site { width: 100%; max-width: none; margin: 0; }
 main, section, article, aside, nav, form, fieldset, figure, .header-layout, .footer-layout { min-width: 0; }
@@ -9,6 +8,8 @@ body[data-page="contact"] .hero-contact { display: block; padding: 0; }
 body[data-page="contact"] .hero-contact .hero-layout { display: grid; grid-template-columns: 1fr 1fr; align-items: center; height: auto; min-height: 360px; padding: 30px; gap: 20px; }
 .site-footer { display: block; padding: 0; min-height: 0; }
 .footer-layout { display: grid; grid-template-columns: 310rem minmax(0, 1fr); gap: 32rem; width: 100%; max-width: var(--layout-width); min-height: 800rem; margin-inline: auto; padding: 48rem 42rem 66rem; }
+.footer-left { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: clamp(28px, 4vw, 62px); text-align: center; }
+.footer-location, .footer-contact { margin-top: 0; }
 .gallery-layout { width: 100%; max-width: var(--layout-width); margin-inline: auto; }
 :is(.content-page, .service-badges, .testimonials, .home-selectors, .category-selector, .catalog, .customize-main) { width: 100%; max-width: var(--layout-width); margin-inline: auto; }
 .story-reference { width: calc(100% - 120rem); max-width: calc(var(--layout-width) - 120rem); margin-inline: auto; }
@@ -26,7 +27,6 @@ body[data-page="contact"] .hero-contact .hero-layout { display: grid; grid-templ
 .search-form input { min-width: 0; flex: 1 1 180px; }
 .search-tags { flex-wrap: wrap; }
 
-/* Compact navigation opens before its links would crowd the logo and actions. */
 @media (max-width: 1199px) {
   body[data-page] .site-header { height: auto !important; min-height: 88px; padding: 12px 20px; }
   .header-layout { gap: 12px; height: auto; }
@@ -46,7 +46,6 @@ body[data-page="contact"] .hero-contact .hero-layout { display: grid; grid-templ
   .header-layout .shop-dropdown a { min-height: 44px; white-space: normal; }
 }
 
-/* Tablets retain the same colors, shapes, images, and typefaces. */
 @media (min-width: 601px) and (max-width: 1024px) {
   :root { font-size: 1px; }
   body[data-page] .content-page { padding: 40px 32px 64px; font-size: 22px; }
@@ -100,7 +99,6 @@ body[data-page="contact"] .hero-contact .hero-layout { display: grid; grid-templ
   .search-tags button { min-width: 0; }
 }
 
-/* Keep the exact Canva curve while enlarging its live text on tablets. */
 @media (min-width: 768px) and (max-width: 1024px) {
   .story-reference .story-copy { padding: 3.5% 3.7% 18% 51.8%; display: flex; flex-direction: column; }
   .story-reference .story-copy::before { content: ''; position: absolute; inset: 6% 2.5% 18% 51.5%; background: #f3baa5; }
@@ -112,15 +110,11 @@ body[data-page="contact"] .hero-contact .hero-layout { display: grid; grid-templ
 
 @media (max-width: 900px) {
   .footer-layout { grid-template-columns: minmax(0, 1fr); gap: 32px; min-height: 0; padding: 36px 24px 48px; }
-  .footer-left { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
-  .footer-brand { grid-column: 1 / -1; }
-  .footer-location, .footer-contact { margin-top: 0; }
   .footer-quote { margin-inline: 0; }
   .contact-cards { grid-template-columns: minmax(0, 1fr); }
   .form-two-columns, .content-page .form-two-columns { grid-template-columns: minmax(0, 1fr); gap: 20px; }
 }
 
-/* Narrow tablets and phones stack panels without changing their theme. */
 @media (max-width: 767px) {
   body { font-size: 20px; }
   body[data-page] .content-page { padding: 36px 18px 54px; }
@@ -221,8 +215,6 @@ body[data-page="contact"] .hero-contact .hero-layout { display: grid; grid-templ
   .header-layout .mobile-menu { grid-column: 3; grid-row: 1; }
   .header-layout .header-actions { grid-column: 1 / -1; grid-row: 2; justify-content: space-evenly; }
   .header-layout .main-nav { max-height: calc(100vh - 142px); max-height: calc(100dvh - 142px); }
-  .footer-left { grid-template-columns: minmax(0, 1fr); }
-  .footer-brand { grid-column: auto; }
   .occasion-grid, .home-selectors .occasion-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .product-grid { grid-auto-columns: 100%; }
   body[data-page="cart"] .cart-page-layout { padding: 18px 12px; }
@@ -244,7 +236,6 @@ body[data-page="contact"] .hero-contact .hero-layout { display: grid; grid-templ
   .receipt-sheet { padding: 0; border: 0; overflow: visible; }
 }
 
-/* Tablets show the desktop navigation with larger logo and action icons. */
 @media (min-width: 601px) and (max-width: 1024px) {
   body[data-page] .site-header { height: auto !important; min-height: 108px; padding: 14px 18px; }
   .header-layout { display: grid; grid-template-columns: 80px minmax(0, 1fr) auto; height: auto; gap: 8px 12px; }
@@ -268,7 +259,6 @@ body[data-page="contact"] .hero-contact .hero-layout { display: grid; grid-templ
   .header-layout .main-nav, .header-layout .main-nav.open { flex: 1; flex-wrap: nowrap; gap: 4px; padding: 0; }
 }
 
-/* November review: preserve the Canva palette while aligning cards and banners. */
 :root { --layout-width: 1600px; }
 .pill, .button, .add-cart, .see-more, .dialog-actions button { color: #fff !important; }
 :is(.pill, .add-cart, .button) img { filter: brightness(0) invert(1); }
@@ -284,7 +274,6 @@ body[data-page="contact"] .hero-contact .hero-layout { display: grid; grid-templ
 .testimonial-card { display: block; transition: box-shadow .2s, filter .2s; }
 .testimonial-card:focus-visible { outline: 3px solid var(--pink); outline-offset: 8px; }
 
-/* Photo-only assets join their captions with no mismatched yellow or side gaps. */
 .product-grid { padding: 12px 8px 18px; scrollbar-width: none; align-items: stretch; }
 .product-grid::-webkit-scrollbar { display: none; }
 .product-card, #anniversary .product-card { width: 100%; justify-self: center; text-align: center; }
@@ -333,9 +322,9 @@ body[data-page="contact"] .hero-contact .hero-layout { display: grid; grid-templ
 .product-options-dialog .option-fields { min-width: 0; }
 .product-options-dialog .option-fields .pill { width: 100%; }
 
-/* Form text keeps its font and yellow background after typing and autofill. */
-body[data-page='contact'] .standard-form :is(input, textarea),
-body[data-page='contact'] .standard-form :is(input, textarea)::placeholder { font: 400 18px/1.5 Montserrat, sans-serif; color: var(--green); opacity: 1; }
+body:is([data-page='contact'], [data-page='feedback']) .standard-form :is(input, textarea, select),
+body:is([data-page='contact'], [data-page='feedback']) .standard-form :is(input, textarea)::placeholder { font: 400 18px/1.5 Montserrat, sans-serif; }
+body:is([data-page='contact'], [data-page='feedback']) .standard-form :is(input, textarea)::placeholder { color: var(--green); opacity: 1; }
 body:is([data-page='contact'], [data-page='feedback']) .standard-form :is(input, textarea, select) { background: var(--input-yellow); color: var(--green); caret-color: var(--green); }
 body:is([data-page='contact'], [data-page='feedback']) .standard-form :is(input, textarea):-webkit-autofill { -webkit-text-fill-color: var(--green); box-shadow: 0 0 0 1000px var(--input-yellow) inset; }
 .contact-icon { display: block; width: 36px; height: 36px; }
@@ -351,18 +340,17 @@ body[data-page='about'] .about-page > p, .team-grid p { text-align: justify; }
 #review-attachment-help { font: 400 14px/1.5 Montserrat, sans-serif; }
 .review-media { display: block; width: min(100%, 520px); max-height: 420px; object-fit: contain; margin: 12px 0; border-radius: 12px; }
 .shop-reply { padding: 12px; margin-top: 12px; border-left: 3px solid var(--green); background: var(--input-yellow); color: var(--green); }
+.review-card .shop-reply { width: fit-content; max-width: min(100%, 620px); padding: 10px 12px; border: 1px solid var(--green); border-radius: 10px; background: transparent; font: 400 14px/1.5 Montserrat, sans-serif; }
 :is(.review-card, .notification-card) .shop-reply p { margin: 4px 0 0; color: var(--green); white-space: pre-wrap; }
 .search-result img { width: 75px; height: 90px; object-fit: contain; border-radius: 24px 24px 10px 10px; background: var(--yellow); }
 .search-tags .clear-recent-searches { background: var(--green); color: #fff; min-width: 0; }
 .notification-banner .hero-heading { text-transform: none; }
 
-/* Flowers decorate the page scrollbar without adding a competing scroll control. */
 html { scrollbar-color: var(--pink) var(--cream); }
 html::-webkit-scrollbar { width: 14px; }
 html::-webkit-scrollbar-track { background: var(--cream); }
 html::-webkit-scrollbar-thumb { background: var(--pink) url('assets/home/petal-green.png') center / 12px auto repeat-y; border: 2px solid var(--cream); border-radius: 14px; }
 
-/* Wide banners give the text and the whole flower their own space. */
 @media (min-width: 768px) {
   .hero, .hero.hero-home, body[data-page='feedback'] .hero-reference { height: clamp(460px, 38vw, 620px); }
   .hero .hero-layout { width: 100%; padding: 0; }
@@ -446,7 +434,6 @@ body[data-page='checkout'] #checkout-form .shipping-heading { position: relative
   .product-option-card { width: min(200px, 100%); justify-self: center; }
   .product-option-card .product-option-photo { aspect-ratio: 1.1; }
 }
-/* Compact labels keep checkout actions aligned with the surrounding form. */
 body[data-page='checkout'] #checkout-form :is(h2, .section-bar),
 body[data-page='checkout'] .delivery-section .section-bar { font-size: 28px; }
 body[data-page='checkout'] .payment-section .radio-label { font-size: 20px; }
@@ -463,7 +450,6 @@ body[data-page='checkout'] .order-sidebar > #checkout-error:empty { display: non
 .story-reference > picture > img { z-index: 2; }
 .story-reference .story-copy { z-index: 3; }
 
-/* The full catalog keeps every product visible in a wrapping grid. */
 .all-products-catalog { padding-block: 48px 64px; }
 .all-products-filters { display: flex; flex-wrap: wrap; align-items: end; gap: 20px; margin-top: 28px; }
 .all-products-filters label { display: grid; gap: 8px; flex: 1 1 220px; min-width: 0; font: 400 16px/1.4 Montserrat, sans-serif; color: var(--green); }
@@ -487,7 +473,6 @@ body[data-page='checkout'] .order-sidebar > #checkout-error:empty { display: non
   .all-products-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Security-question setup shares the account form's responsive width. */
 .security-questions { min-width: 0; margin: 16px 0; padding: 16px; border: 1px solid var(--green, #577438); border-radius: 12px; }
 .security-questions legend { padding: 0 8px; font-weight: 700; }
 .security-help { line-height: 1.5; overflow-wrap: anywhere; }
@@ -497,7 +482,6 @@ body[data-page='checkout'] .order-sidebar > #checkout-error:empty { display: non
 .security-questions [data-security-error] { color: #a12c39; }
 .security-questions [data-security-error]:empty { display: none; }
 
-/* Desktop sections use the screen width with a small, consistent content inset. */
 @media (min-width: 1025px) {
   :root { --layout-width: 100%; --desktop-gutter: clamp(24px, 2.5vw, 48px); }
   body[data-page] :is(.header-layout, .hero-layout, .footer-layout, .gallery-layout, .content-page, .service-badges, .testimonials, .home-selectors, .category-selector, .catalog, .customize-main, .story-reference, .store-info) { width: 100%; max-width: none; margin-inline: 0; }
@@ -517,17 +501,14 @@ body[data-page='checkout'] .order-sidebar > #checkout-error:empty { display: non
   .hero.hero-home .pill img { width: 30px; height: 30px; }
 }
 
-/* The Shop label keeps its chosen case, including inside the phone menu. */
 .site-header [data-shop-menu] { text-transform: none; }
 @media (min-width: 1025px) {
   .header-layout .main-nav { font-size: clamp(20px, 1.55vw, 26px); gap: clamp(6px, .6vw, 14px); }
   .header-layout .nav-link { font-size: inherit !important; }
 }
 
-/* The picture wrapper lets each image retain the existing banner layout. */
 .hero-photo { display: contents; }
 
-/* Complete flower photos and larger banner text apply only on desktop. */
 @media (min-width: 1025px) {
   body[data-page] .hero:not(.hero-home) .hero-image { object-fit: contain; object-position: center; }
   body[data-page] .hero:not(.hero-home) { height: auto; min-height: clamp(560px, 40vw, 760px); padding: 0; }
@@ -542,17 +523,14 @@ body[data-page='checkout'] .order-sidebar > #checkout-error:empty { display: non
   body[data-page] .hero:not(.hero-home) .pill img { width: 30px; height: 30px; }
 }
 
-/* Align the decorative flowers with the heading text, including wrapped headings. */
 .section-heading { display: flex; align-items: center; justify-content: center; gap: 12px; }
 .section-heading .floret { flex: none; margin-left: 0; }
 .floral-heading { flex-wrap: nowrap; }
 
-/* Category artwork keeps its original proportions and cart photos show the entire item. */
 .category-grid:not(.occasion-grid) .category-link img { height: auto; aspect-ratio: 403 / 480; object-fit: contain; }
 .cart-product-photo { height: auto; aspect-ratio: 1; background: transparent; }
 .cart-product-photo img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; }
 
-/* Both carousel directions share the same button and arrow geometry. */
 .product-carousel :is(.carousel-next, .carousel-previous) { display: grid; place-items: center; top: 42%; transform: translateY(-50%); width: 40px; height: 40px; min-height: 40px; padding: 0; border: 0; border-radius: 50%; background: var(--green); color: #fff; }
 .product-carousel .carousel-next { right: 0; left: auto; }
 .product-carousel .carousel-previous { left: 0; right: auto; }
@@ -560,7 +538,6 @@ body[data-page='checkout'] .order-sidebar > #checkout-error:empty { display: non
 .product-carousel .carousel-previous svg { transform: scaleX(-1); }
 .products-expanded .product-carousel :is(.carousel-next, .carousel-previous) { display: none; }
 
-/* Menu hover feedback has no rectangular outline, background, or tooltip box. */
 .site-header :is(.nav-link, .icon-button, .mobile-menu) { text-transform: none; letter-spacing: normal; background: transparent; border: 0; box-shadow: none; }
 .site-header :is(.nav-link, .icon-button, .mobile-menu):focus:not(:focus-visible) { outline: none; }
 .site-header .shop-dropdown { background: var(--deep-pink); }
@@ -571,13 +548,16 @@ body[data-page='checkout'] .order-sidebar > #checkout-error:empty { display: non
 .site-footer .footer-menu a { color: #fff; }
 .site-header :is(.nav-link, .icon-button, .shop-dropdown, .profile-link) img:not(.profile-photo),
 .site-footer :is(.shop-dropdown, .social-links) img { filter: brightness(0) invert(1); }
-.site-header :is(.nav-active-indicator, .notification-dot) { background-color: #fff; }
+.site-header .notification-dot { background-color: #fff; }
+.site-header .nav-active-indicator { background-color: var(--pink); box-shadow: 0 0 8px var(--pink); }
 .site-header .cart-count { background-color: var(--deep-pink); }
 .site-footer .faq summary::after { border-color: currentColor; }
 .site-header .shop-dropdown a:is(:hover, :focus-visible) { text-decoration: underline; }
 .site-header .shop-dropdown a:focus-visible { outline-color: #fff; }
-@media (hover: hover) {
-  .site-header :is(.nav-link, .icon-button, .mobile-menu):hover { box-shadow: none; text-shadow: 0 0 8px var(--pink); filter: drop-shadow(0 0 6px #ef6e9990); }
+.site-header :is(.nav-link, .icon-button, .mobile-menu, .shop-dropdown a):is(:hover, :active, .active, :focus-visible, [aria-expanded='true']) {
+  box-shadow: none;
+  text-shadow: 0 0 5px #ff9cc4, 0 0 12px var(--pink);
+  filter: drop-shadow(0 0 6px #ef6e99cc);
 }
 
 .review-form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
@@ -586,17 +566,13 @@ body[data-page='checkout'] .order-sidebar > #checkout-error:empty { display: non
   .product-carousel :is(.carousel-next, .carousel-previous) { width: 36px; height: 36px; min-height: 36px; }
 }
 
-/* Shop and Search use glow for focus, without a rectangular button outline. */
 .site-header button:is([data-shop-menu], [data-search]),
 .site-header button:is([data-shop-menu], [data-search]):is(:hover, :active, :focus, :focus-visible) { outline: none; border: 0; box-shadow: none; background: transparent; appearance: none; -webkit-appearance: none; -webkit-tap-highlight-color: transparent; }
-.site-header button:is([data-shop-menu], [data-search]):focus-visible { filter: drop-shadow(0 0 6px var(--pink)); text-shadow: 0 0 8px var(--pink); }
 
-/* Search, Cart, and announcement captions stay inside the screen edge. */
 .site-header .header-actions .icon-button::after { content: attr(aria-label); position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%); z-index: 20; max-width: calc(100vw - 32px); padding: 7px 12px; border: 0; border-radius: 8px; background: var(--deep-pink); color: #fff; font: 14px/1.3 'EB Garamond', serif; text-transform: none; letter-spacing: normal; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s; }
 .site-header .header-actions .icon-button:is(:hover, :focus-visible)::after { opacity: 1; }
 .site-header .header-actions .icon-button:last-child::after { left: auto; right: 0; transform: none; }
 
-/* The footer Shop uses the same four destinations, with its own tap/keyboard toggle. */
 .footer-shop-menu { position: relative; min-width: 0; }
 .footer-menu .footer-shop-toggle { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 6px 0; border: 0; background: transparent; color: #fff; font: inherit; font-size: inherit !important; line-height: 1.3; text-transform: none; letter-spacing: normal; text-align: left; box-shadow: none; }
 .footer-menu .footer-shop-toggle:is(:hover, :focus-visible, .active) { box-shadow: none; filter: none; text-shadow: 0 0 8px var(--pink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
@@ -610,7 +586,6 @@ body[data-page='checkout'] .order-sidebar > #checkout-error:empty { display: non
   .footer-menu .footer-shop-menu .shop-dropdown { left: auto; right: 0; }
 }
 
-/* Mobile banners use the large, edge-cropped flowers shown in the reference. */
 @media (max-width: 767px) {
   body[data-page] .hero .hero-layout .hero-image {
     position: absolute;
@@ -635,13 +610,11 @@ body[data-page='checkout'] .order-sidebar > #checkout-error:empty { display: non
   body[data-page="contact"] .hero-contact .hero-layout { min-height: 360px; }
 }
 
-/* Keep the cart delete cross at its original size instead of shared button text size. */
 body[data-page="cart"] .cart-delete { color: #e11a5d; font-size: 70rem !important; }
 @media (max-width: 700px) {
   body[data-page="cart"] .cart-delete { font-size: 40px !important; }
 }
 
-/* Preserve the original payment row; enlarge only the visible logos by 18%. */
 body[data-page="checkout"] .payment-card-option { position: relative; display: block; width: calc(50% - 8rem); overflow: hidden; border-radius: 16rem; background: var(--input-yellow); cursor: pointer; }
 body[data-page="checkout"] .payment-card-option input { width: 1px; height: 1px; min-height: 1px; padding: 0; }
 body[data-page="checkout"] .payment-logos img { width: 100%; transform: scale(1.18); }

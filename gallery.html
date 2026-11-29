@@ -7,11 +7,11 @@
     <title>The Petal Haus | Gallery</title>
     <link rel="stylesheet" href="styles.css?v=20261127-cream-backgrounds" />
     <link rel="stylesheet" href="design-spec.css?v=20261127-cream-backgrounds" />
-    <link rel="stylesheet" href="layout.css?v=20261128-white-header-footer" />
+    <link rel="stylesheet" href="layout.css?v=20261129-footer-alignment" />
     <script src="settings.js?v=20261122-instructions-final" defer></script>
     <script src="products.js?v=20261124-outputs" defer></script>
     <script src="store.js?v=20261127-product-deletion" defer></script>
-    <script src="app.js?v=20261127-product-deletion" defer></script>
+    <script src="app.js?v=20261129-navigation-reviews" defer></script>
     <script src="shop.js?v=20261127-product-deletion" defer></script>
     <script src="customize.js?v=20261127-admin-storefront" defer></script>
     <script src="pages.js?v=20261127-product-deletion" defer></script>
@@ -276,7 +276,6 @@
         <h2>RECENT SEARCHES</h2><div class="search-tags" data-recent-searches=""></div><h2>SUGGESTIONS</h2><div class="search-tags"><button type="button" data-search-query="Rose">ROSE</button><button type="button" data-search-query="Sunflower">SUNFLOWER</button><button type="button" data-search-query="Bouquet">BOUQUET</button><button type="button" data-search-query="Birthday">BIRTHDAY</button></div><a href="search.html">Open search page</a>
         <div class="search-results" id="search-results" aria-live="polite"></div>
       </dialog>
-      <!-- PRODUCT OPTIONS: shop products, gift variants, and customization add-ons. -->
       <dialog
         class="site-dialog product-options-dialog"
         id="product-options-dialog"
@@ -295,7 +294,6 @@
         </div>
         <form id="product-options-form"></form>
       </dialog>
-      <!-- SUCCESS MESSAGE: appears after a selection has actually been saved. -->
       <dialog class="site-dialog" id="success-dialog" aria-labelledby="success-title">
         <div class="success-check" aria-hidden="true">✓</div>
         <div class="dialog-heading">

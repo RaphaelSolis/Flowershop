@@ -1,15 +1,4 @@
-/*
-THE PETAL HAUS — APPEARANCE
 
-HTML says what is on the page. This CSS says how it looks.
-A selector such as .site-header styles every element with class="site-header".
-Inside its braces, each line is one appearance rule.
-
-Search for the numbered sections below to find a part of the website.
-The latest page-specific design values are in design-spec.css, loaded after this file.
-*/
-
-/* 1. LOCAL FONTS — load the font files already inside assets/fonts. */
 @font-face {
   font-family: "EB Garamond";
   src: url("assets/fonts/eb-garamond-regular.ttf");
@@ -53,12 +42,6 @@ The latest page-specific design values are in design-spec.css, loaded after this
   font-weight: 400;
   font-display: swap;
 }
-/* 2. MAIN COLORS AND DESIGN SCALE
-The -- names are reusable colors. Change a value here to update its uses.
-At a browser width of 1080px, 1rem in this design equals 1px.
-The root font-size scales the reference layout on larger/smaller computers.
-The phone rules below set 1rem back to 1px for the separate phone layout.
-*/
 :root {
   font-size: min(0.0925925926vw, 1.3px);
   --green: #577438;
@@ -72,7 +55,6 @@ The phone rules below set 1rem back to 1px for the separate phone layout.
   --card-pink: #f2d1d3;
   --input-yellow: #fff5b5;
 }
-/* 3. GENERAL PAGE RULES — apply throughout the website. */
 * {
   box-sizing: border-box;
 }
@@ -142,7 +124,6 @@ p {
 .skip-link:focus {
   top: 12px;
 }
-/* 4. TOP MENU — logo, navigation links, icons, and Shop dropdown. */
 .site-header {
   height: 120rem;
   display: flex;
@@ -287,7 +268,6 @@ p {
 .mobile-menu {
   display: none;
 }
-/* 5. FLOWER BANNERS — the large image and opening heading. */
 .hero {
   height: 500rem;
   background: linear-gradient(90deg, #e88d9c 0%, #efb3c5 55%, #fff2ff 100%);
@@ -399,7 +379,6 @@ p {
 .hero-occasions .hero-tagline {
   margin-top: 22rem;
 }
-/* 6. HOME SERVICES, REVIEWS, STORY, AND STORE INFORMATION. */
 .section-heading {
   text-align: center;
   font-size: 47.5rem;
@@ -499,7 +478,6 @@ p {
   grid-template-columns: 1fr 1fr;
   gap: 25rem;
 }
-/* 7. CATEGORY LINKS — the flower collection and occasion tiles. */
 .category-selector {
   padding: 100rem 40rem 44rem;
   text-align: center;
@@ -603,7 +581,6 @@ p {
   width: 115rem;
   height: 115rem;
 }
-/* 8. HOME GALLERY HEADING AND GALLERY POP-UP GRID. */
 .gallery {
   background: var(--pink);
   color: var(--cream);
@@ -638,7 +615,6 @@ p {
   min-height: 36rem;
   padding: 5rem 15rem;
 }
-/* 9. SHOP PRODUCT ROWS — cards, headings, and Add to Cart buttons. */
 .catalog {
   padding: 52rem 40rem 76rem;
 }
@@ -755,7 +731,6 @@ p {
   font-size: 16rem;
   margin-top: 5rem;
 }
-/* 10. CUSTOM BOUQUET — six selection steps and the price summary. */
 .customize-main {
   padding: 160rem 48rem 116rem;
 }
@@ -1045,7 +1020,6 @@ p {
   padding: 8rem 15rem;
   min-height: 47rem;
 }
-/* 11. FOOTER — menu, logo, contact details, social links, and FAQs. */
 .site-footer {
   background: var(--green);
   color: var(--footer-cream);
@@ -1178,7 +1152,6 @@ p {
     sans-serif;
   padding-top: 20rem;
 }
-/* 12. POP-UP WINDOWS AND TEMPORARY MESSAGES. */
 .toast {
   position: fixed;
   bottom: 24px;
@@ -1344,10 +1317,6 @@ p {
 .feedback-form textarea {
   min-height: 120px;
 }
-/* 13. PHONE LAYOUT
-These rules apply when the browser is 600px wide or narrower.
-They replace selected desktop sizes and stack content to fit a phone.
-*/
 @media (max-width: 600px) {
   :root {
     font-size: 1px;
@@ -1993,7 +1962,6 @@ They replace selected desktop sizes and stack content to fit a phone.
     transition: none !important;
   }
 }
-/* 14. TEXT REVIEW CARDS — colors and tilted card positions. */
 .testimonial-card {
   border: 2rem solid var(--pink);
   border-radius: 30rem;
@@ -2105,13 +2073,11 @@ They replace selected desktop sizes and stack content to fit a phone.
   }
 }
 
-/* 15. OCCASION BANNER — softly blend its left edge into the pink background. */
 .hero-occasions .hero-image {
   height: 100%;
   mask-image: linear-gradient(to right, transparent, black 16%);
   -webkit-mask-image: linear-gradient(to right, transparent, black 16%);
 }
-/* 16. SMALL PHONES — use two columns for the customization options. */
 @media (max-width: 420px) {
   .flower-options,
   .wrapping-options,
@@ -2132,7 +2098,6 @@ They replace selected desktop sizes and stack content to fit a phone.
   }
 }
 
-/* Home photos retain their portrait scale and loop as one continuous row. */
 .gallery-marquee { width: 100%; }
 .gallery-marquee-viewport {
   width: 100%;
@@ -2185,7 +2150,6 @@ They replace selected desktop sizes and stack content to fit a phone.
   .gallery-marquee .gallery-marquee-viewport { overflow-x: auto; }
 }
 
-/* NEW FUNCTIONAL PAGES — cart, checkout, receipt, contact and feedback. */
 [hidden] {
   display: none !important;
 }
@@ -3077,7 +3041,6 @@ They replace selected desktop sizes and stack content to fit a phone.
   height: 100% !important;
   object-fit: contain;
 }
-/* Desktop service cards and gallery/button typography from the reference notes. */
 .hero-home .pill {
   font-family: Garamond, "EB Garamond", serif;
   font-size: 24.4rem;
@@ -3106,7 +3069,6 @@ They replace selected desktop sizes and stack content to fit a phone.
     font-size: 13rem;
   }
 }
-/* Latest Shop menu and My Cart specifications. */
 .shop-menu > .nav-link.active {
   color: #e9abbf;
   font-size: 16.1rem;
@@ -3242,6 +3204,5 @@ body[data-page="cart"] .cart-line-card > img {
   border-radius: 56.4px;
 }
 
-/* Saved delivery address fields. */
 .profile-address-fields { border: 0; padding: 0; margin: 0; min-width: 0; }
 .profile-address-fields legend { font-weight: 700; margin-bottom: 12px; }

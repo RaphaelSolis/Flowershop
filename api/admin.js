@@ -6,7 +6,7 @@ const { promisify } = require("node:util");
 
 const digestPassword = promisify(pbkdf2);
 const username = "PetalFlower";
-const loginPage = "/Log-Sign/LoginPage.html";
+const loginPage = "/admin/login";
 const cookieName = "__Secure-petal_admin";
 const sessionSeconds = 8 * 60 * 60;
 
@@ -56,6 +56,11 @@ module.exports = async function admin(request, response) {
   const action = request.query?.action;
   const config = adminConfig();
   const finish = status => response.status(status).end();
+  if (action === "login" && ["GET", "HEAD"].includes(request.method)) {
+    response.setHeader("Content-Type", "text/html; charset=utf-8");
+    if (request.method === "HEAD") return finish(200);
+    return response.status(200).send(readFileSync(__dirname + "/../admin/login.html"));
+  }
   if (action === "login" || action === "logout") {
     if (request.method !== "POST") return finish(405);
     if (!request.headers.host || request.headers.origin !== "https://" + request.headers.host) return finish(403);

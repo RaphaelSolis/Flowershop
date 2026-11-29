@@ -1,27 +1,5 @@
-/*
-THE PETAL HAUS — PRODUCT INFORMATION
 
-This file is the price list used by the cart, search, and customization form.
-The visible page headings and photos are in the HTML files.
-
-HOW TO READ ONE PRODUCT:
-  id      = the product code used by its Add to Cart button
-  name    = the name shown in the cart and search
-  price   = price in Philippine pesos (a number, without PHP or commas)
-  image   = the picture file used in the cart
-  section = the product category
-  group   = which shop page the product belongs to
-
-Example: changing price: 120 to price: 150 changes the cart price.
-Some supplied product pictures already have prices printed inside the image.
-Changing this file cannot change words printed inside an image.
-
-Keep the id the same unless you also change the matching data-add in the HTML.
-*/
-
-// SHOP PRODUCTS — collections first, then occasions
 const allProducts = [
-  // FLOWER
   {
     id: "flower-1",
     name: "Tulip",
@@ -70,7 +48,6 @@ const allProducts = [
     section: "flower",
     group: "collections",
   },
-  // BOUQUET
   {
     id: "bouquet-1",
     name: "Sweet Bouquet",
@@ -119,7 +96,6 @@ const allProducts = [
     section: "bouquet",
     group: "collections",
   },
-  // NEW ARRIVAL
   {
     id: "new-arrival-1",
     name: "Bougainvillea",
@@ -168,7 +144,6 @@ const allProducts = [
     section: "new-arrival",
     group: "collections",
   },
-  // BEST SELLERS
   {
     id: "best-sellers-1",
     name: "Sunflower",
@@ -217,7 +192,6 @@ const allProducts = [
     section: "best-sellers",
     group: "collections",
   },
-  // POTTED FLOWERS
   {
     id: "potted-flowers-1",
     name: "Dahlia",
@@ -266,7 +240,6 @@ const allProducts = [
     section: "potted-flowers",
     group: "collections",
   },
-  // GIFTS
   {
     id: "gifts-1",
     name: "Stuffed Toy",
@@ -315,7 +288,6 @@ const allProducts = [
     section: "gifts",
     group: "collections",
   },
-  // BIRTHDAY
   {
     id: "birthday-1",
     name: "Blushing Romance",
@@ -364,7 +336,6 @@ const allProducts = [
     section: "birthday",
     group: "occasions",
   },
-  // WEDDING
   {
     id: "wedding-1",
     name: "Pure Grace",
@@ -413,7 +384,6 @@ const allProducts = [
     section: "wedding",
     group: "occasions",
   },
-  // ANNIVERSARY
   {
     id: "anniversary-1",
     name: "Bright sunflowers",
@@ -462,7 +432,6 @@ const allProducts = [
     section: "anniversary",
     group: "occasions",
   },
-  // ACHIEVEMENT
   {
     id: "achievement-1",
     name: "Blossom of Success",
@@ -511,7 +480,6 @@ const allProducts = [
     section: "achievement",
     group: "occasions",
   },
-  // SYMPATHY
   {
     id: "sympathy-1",
     name: "Eternal Remembrance Wreath",
@@ -560,7 +528,6 @@ const allProducts = [
     section: "sympathy",
     group: "occasions",
   },
-  // THANK YOU
   {
     id: "thank-you-1",
     name: "Grateful Heart Basket",
@@ -611,7 +578,6 @@ const allProducts = [
   },
 ];
 
-// CUSTOMIZATION — flower prices per stem
 const customFlowers = [
   {
     name: "Tulip",
@@ -656,7 +622,6 @@ const customFlowers = [
   },
 ];
 
-// CUSTOMIZATION — wrapping choices
 const wrappings = [
   {
     name: "Kraft Paper Wrapping",
@@ -680,7 +645,6 @@ const wrappings = [
   },
 ];
 
-// CUSTOMIZATION — optional extras
 const addons = [
   {
     name: "Ferrero Rocher",
@@ -714,7 +678,6 @@ const addons = [
   },
 ];
 
-// CUSTOMIZATION — wrapping colors
 const colors = [
   ["Pink", "#ef6e99"],
   ["Red", "#ff0000"],
@@ -727,8 +690,6 @@ const colors = [
   ["Olive", "#76794d"],
 ];
 
-// Ferrero Rocher price depends on the chosen number of pieces.
-// The left number is the pack size; the right number is the price in pesos.
 const ferreroPrices = {
   3: 150,
   5: 250,
@@ -736,7 +697,6 @@ const ferreroPrices = {
   12: 600,
 };
 
-// Presentation controls follow the arrangement shown in each product photo.
 function flowerPresentation(product) {
   if (product.section === "potted-flowers" || product.id === "best-sellers-5") return "potted";
   if (product.section === "sympathy") return "sympathy";

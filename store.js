@@ -1,10 +1,8 @@
 "use strict";
-/* SAVED SHOPPING DATA
-   This file saves carts, orders, notifications, inquiries, and reviews.
-   Customer carts are separated by the profile currently signed in. */
 const PetalStore = (function () {
   const memory = {};
   const initialStock = 20;
+  const maxReviewAttachments = 5;
   const addonCounterparts = ["gifts-2", "gifts-1", "gifts-5", "gifts-6", "gifts-4", "gifts-3"];
   const productSections = [...new Set(allProducts.map(product => product.section))];
   const storageMessage = "Could not save your changes. Browser storage is full or unavailable. Free some space and try again.";
@@ -131,6 +129,10 @@ const PetalStore = (function () {
     const url = await mediaURLs.get(id);
     if (url) element.src = url;
     return !!url;
+  }
+  function reviewAttachments(review) {
+    if (Array.isArray(review?.attachments)) return review.attachments;
+    return review?.attachment ? [review.attachment] : [];
   }
   function reviewMedia(attachment) {
     if (!attachment || !["image", "video"].includes(attachment.kind) || !/^MEDIA-[A-Z0-9]+$/.test(attachment.id))
@@ -279,7 +281,6 @@ const PetalStore = (function () {
     } else if (!product.imageId && name.includes("candle")) {
       if (!choice("scent", SHOP_SETTINGS.candleScents)) return null;
     } else if (!product.imageId && name.includes("letter")) {
-      // Retain messages saved before multiple letters were supported.
       const letters = values.letters === undefined ? [values.letter] : values.letters;
       if (!Array.isArray(letters) || letters.length < 1 || letters.length > 10 ||
           letters.some(letter => typeof letter !== "string" || !letter.trim() || letter.length > 500)) return null;
@@ -591,7 +592,6 @@ const PetalStore = (function () {
     if (!catalogProduct(productId) || isProductDeleted(productId))
       throw new Error("This product is no longer in the catalog.");
     const edits = read("petal-product-edits", {});
-    // Keep the original product available to existing cart and order records.
     write("petal-product-edits", { ...edits, [productId]: { ...edits[productId], deleted: true } });
   }
   function withInventoryLock(action) {
@@ -618,7 +618,6 @@ const PetalStore = (function () {
     const deliveryFee = items.length ? round(configuredFee) : 0;
     return { subtotal, deliveryFee, total: round(subtotal + deliveryFee) };
   }
-  // Store hours always use Manila time, regardless of the customer's timezone.
   function orderHours(now = new Date()) {
     const formatter = new Intl.DateTimeFormat("en-PH", {
       timeZone: "Asia/Manila", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23",
@@ -756,10 +755,12 @@ const PetalStore = (function () {
       );
     });
   }
-  function validateReview(rating, message) {
+  function validateReview(rating, message, attachments) {
     if (!Number.isInteger(rating) || rating < 1 || rating > 5 ||
         typeof message !== "string" || !message.trim() || message.length > 1000)
       throw new Error("Choose a rating and write your review.");
+    if (attachments && attachments.length > maxReviewAttachments)
+      throw new Error("Choose up to " + maxReviewAttachments + " photos or videos per review.");
   }
   function editableReview(reference) {
     if (!hasProfile()) return null;
@@ -768,7 +769,7 @@ const PetalStore = (function () {
   function updateReview(reference, rating, message, display = {}) {
     const review = editableReview(reference);
     if (!review) throw new Error("Log in to edit your own review for an active order.");
-    validateReview(rating, message);
+    validateReview(rating, message, display.attachments);
     const list = read("petal-reviews", []);
     const index = list.findIndex(item => item.reference === reference && item.owner === owner());
     const anonymous = display.anonymous === undefined
@@ -779,9 +780,10 @@ const PetalStore = (function () {
       anonymous,
       rating,
       message: message.trim(),
-      attachment: display.attachment === undefined ? review.attachment : display.attachment,
+      attachments: display.attachments ?? reviewAttachments(review),
       updatedAt: new Date().toISOString(),
     };
+    delete list[index].attachment;
     write("petal-reviews", list);
     return list[index];
   }
@@ -793,7 +795,7 @@ const PetalStore = (function () {
       throw new Error(
         "Place an order before submitting feedback. Each order can be reviewed once.",
       );
-    validateReview(rating, message);
+    validateReview(rating, message, display.attachments);
     const list = read("petal-reviews", []);
     list.unshift({
       id: makeId("REVIEW"),
@@ -803,7 +805,7 @@ const PetalStore = (function () {
       anonymous: !!display.anonymous,
       rating: rating,
       message: message.trim(),
-      ...(display.attachment ? { attachment: display.attachment } : {}),
+      attachments: display.attachments ?? [],
       date: new Date().toISOString(),
     });
     write("petal-reviews", list);
@@ -860,6 +862,8 @@ const PetalStore = (function () {
     saveMedia,
     deleteMedia,
     attachMedia,
+    maxReviewAttachments,
+    reviewAttachments,
     reviewMedia,
     customStem,
     addonAvailable,
@@ -908,7 +912,6 @@ const PetalStore = (function () {
   };
 })();
 
-// Account passwords are saved as a salted digest, never as plain text.
 let accountPasswordModules;
 async function makeAccountPassword(password, existingSalt) {
   if (existingSalt !== undefined && !/^[a-f0-9]{32}$/i.test(existingSalt))
@@ -922,8 +925,6 @@ async function makeAccountPassword(password, existingSalt) {
     const key = await crypto.subtle.importKey("raw", passwordBytes, "PBKDF2", false, ["deriveBits"]);
     digest = new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", salt, iterations: 100000, hash: "SHA-256" }, key, 256));
   } else {
-    // HTTP addresses such as [::] and local IPs do not expose crypto.subtle.
-    // These local browser modules produce the same PBKDF2-SHA256 password record.
     accountPasswordModules ||= Promise.all([
       import("./assets/vendor/noble-hashes/pbkdf2.js"),
       import("./assets/vendor/noble-hashes/sha2.js"),
@@ -939,7 +940,6 @@ async function verifyAccountPassword(password, record) {
   return (await makeAccountPassword(password, record.salt)).digest === record.digest;
 }
 
-// Shared account and delivery validation.
 function isValidPhone(value) {
   const digits = typeof value === "string" ? value.replace(/[^0-9]/g, "") : "";
   return digits.length >= 7 && digits.length <= 15 && /^\+?[0-9() -]{7,20}$/.test(value);
@@ -948,7 +948,6 @@ function isStrongAccountPassword(value) {
   return typeof value === "string" && /^(?=.*\p{Lu})(?=.*[^\p{L}\p{N}\s]).{8,128}$/u.test(value);
 }
 
-// Security answers use a separate, normalized input and independently salted hashes.
 function normalizeSecurityAnswer(value) {
   return typeof value === "string" ? value.normalize("NFKC").trim().replace(/\s+/gu, " ").toLowerCase() : "";
 }

@@ -1,5 +1,4 @@
 "use strict";
-/* Shared security-question controls for signup and existing profiles. */
 const accountQuestionChoices = [
   "What was the name of your first pet?",
   "What was the name of your first school?",
@@ -93,12 +92,6 @@ function initializePasswordRecovery(form) {
     submit.textContent = "CONTINUE";
     status.textContent = "";
     for (const input of form.querySelectorAll("input")) { input.setCustomValidity(""); input.removeAttribute("aria-invalid"); }
-    for (const button of form.querySelectorAll("[data-password-toggle]")) {
-      document.getElementById(button.dataset.passwordToggle).type = "password";
-      button.setAttribute("aria-pressed", "false");
-      button.setAttribute("aria-label", "Show password");
-      button.title = "Show password";
-    }
     document.getElementById("password-confirm-error").textContent = "";
     email.focus();
   });

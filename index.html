@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <!-- PAGE SETUP: browser title, fonts/styles, and button behavior. -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#577438" />
@@ -10,25 +9,20 @@
       content="The Petal Haus — flowers for every story and every occasion. Explore our blooms or create your own bouquet."
     />
     <title>The Petal Haus | Home</title>
-    <!-- styles.css?v=20261118-audit-fixes controls colors, fonts, spacing, and phone layouts. -->
     <link rel="stylesheet" href="styles.css?v=20261127-cream-backgrounds" />
     <link rel="stylesheet" href="design-spec.css?v=20261127-cream-backgrounds" />
-    <link rel="stylesheet" href="layout.css?v=20261128-white-header-footer" />
-    <!-- defer means: finish reading this HTML before running app.js?v=20261118-audit-fixes. -->
-    <!-- products.js loads the price list first; app.js?v=20261118-audit-fixes then makes buttons work. -->
+    <link rel="stylesheet" href="layout.css?v=20261129-footer-alignment" />
     <script src="settings.js?v=20261122-instructions-final" defer></script>
     <script src="products.js?v=20261124-outputs" defer></script>
     <script src="store.js?v=20261127-product-deletion" defer></script>
-    <script src="app.js?v=20261127-product-deletion" defer></script>
+    <script src="app.js?v=20261129-navigation-reviews" defer></script>
     <script src="shop.js?v=20261127-product-deletion" defer></script>
     <script src="customize.js?v=20261127-admin-storefront" defer></script>
     <script src="pages.js?v=20261127-product-deletion" defer></script>
   </head>
   <body data-page="home">
     <a class="skip-link" href="#main">Skip to content</a>
-    <!-- PAGE CONTENT: edit the visible words and photos below. -->
     <div id="site">
-      <!-- 1. TOP MENU: logo, page links, search, cart, and phone menu. -->
       <header class="site-header">
         <div class="header-layout">
         <a href="index.html" class="brand" aria-label="The Petal Haus home">
@@ -124,9 +118,7 @@
         </button>
         </div>
       </header>
-      <!-- 2. MAIN PAGE: each HTML file has its own content here. -->
       <main id="main">
-        <!-- FLOWER BANNER: edit the greeting, heading, tagline, and photo here. -->
         <section class="hero hero-home" aria-labelledby="hero-heading">
           <div class="hero-layout">
           <img
@@ -152,9 +144,7 @@
           </div>
           </div>
         </section>
-        <!-- HOME: the four service promises. -->
         <div class="service-badges"><div class="service-badge" data-animate="rise"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M5 8h22l-4 15H8m19-12h8l6 7v5H23M3 13h9M1 18h8"/><circle cx="14" cy="26" r="4"/><circle cx="33" cy="26" r="4"/></svg><span>Fast and Reliable Delivery</span></div><div class="service-badge" data-animate="rise"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 35 7 21C-4 10 12 0 22 12 32 0 48 10 37 21Z"/></svg><span>Handpicked with Care</span></div><div class="service-badge" data-animate="rise"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18"/><path d="M11 15q4-5 8 0m6 0q4-5 8 0M11 25h22c-2 13-20 13-22 0Z"/></svg><span>Customer Satisfaction Guaranteed</span></div><div class="service-badge" data-animate="rise"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="6"/><path d="M22 16c-15-20-25 0-6 6-20 15 0 25 6 6 15 20 25 0 6-6 20-15 0-25-6-6Z"/></svg><span>Crafted by Expert Florists</span></div></div>
-        <!-- CUSTOMER REVIEWS: edit each review and customer name here. -->
         <section class="testimonials" id="feedback" aria-labelledby="service-heading">
           <h2 data-animate="rise" class="section-heading" id="service-heading">
             EXCELLENT SERVICE
@@ -208,7 +198,6 @@
             <a data-animate="rise" class="pill" href="about.html">OUR STORY <img src="assets/home/arrow.png" alt="" /></a>
           </div>
         </section>
-        <!-- STORE DETAILS: address and opening hours. The footer has another copy. -->
         <section class="store-info" aria-label="Visit our store">
           <article>
             <h2 data-animate="rise">LOCATED AT:</h2>
@@ -318,7 +307,6 @@
             </div>
           </section>
         </div>
-        <!-- MOVING PHOTO GALLERY: the original photos repeat for a seamless loop. -->
         <section class="gallery" id="gallery">
           <div class="gallery-layout">
           <h2 data-animate="rise">CAPTURING BEAUTY IN EVERY BLOOM</h2>
@@ -346,8 +334,6 @@
           </div>
         </section>
       </main>
-      <!-- 3. FOOTER: menu, address, phone, social links, and FAQs.
-This footer is copied into each storefront page. Edit each copy for a site-wide change. -->
       <footer class="site-footer">
         <div class="footer-layout">
         <div class="footer-left">
@@ -453,7 +439,6 @@ This footer is copied into each storefront page. Edit each copy for a site-wide 
         </div>
         </div>
       </footer>
-      <!-- 4. POP-UP WINDOWS: hidden until Search, Cart, or another button opens them. -->
 
       <dialog class="site-dialog" id="search-dialog" aria-labelledby="search-title">
         <div class="dialog-heading">
@@ -475,9 +460,7 @@ This footer is copied into each storefront page. Edit each copy for a site-wide 
         <div class="search-results" id="search-results" aria-live="polite"></div>
       </dialog>
 
-      <!-- This small message appears briefly after adding an item to the cart. -->
 
-      <!-- PRODUCT OPTIONS: shop products, gift variants, and customization add-ons. -->
       <dialog
         class="site-dialog product-options-dialog"
         id="product-options-dialog"
@@ -496,7 +479,6 @@ This footer is copied into each storefront page. Edit each copy for a site-wide 
         </div>
         <form id="product-options-form"></form>
       </dialog>
-      <!-- SUCCESS MESSAGE: appears after a selection has actually been saved. -->
       <dialog class="site-dialog" id="success-dialog" aria-labelledby="success-title">
         <div class="success-check" aria-hidden="true">✓</div>
         <div class="dialog-heading">

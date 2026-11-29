@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Petal Haus | Admin Login</title>
+    <link rel="stylesheet" href="/Log-Sign/style.css?v=20261129-login-links" />
+    <link rel="stylesheet" href="/password-toggle.css" />
+    <script src="/password-toggle.js" defer></script>
+    <script src="/admin/login.js" defer></script>
+  </head>
+  <body>
+    <div class="wrapper">
+      <img class="photo" src="/Log-Sign/BG.jpg" alt="Flower shop" width="440" height="580" />
+      <a href="/" class="logo-link" aria-label="The Petal Haus home"><img
+        class="logo" src="/Log-Sign/logo.png" alt="The Petal Haus" width="280" height="280"
+      /></a>
+      <div class="card">
+        <h1>ADMIN LOGIN</h1>
+        <p id="account-status" role="status"></p>
+        <form id="admin-login-form" method="post" action="/admin/login">
+          <label for="admin-username">Username:</label>
+          <input id="admin-username" class="field" type="text" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required />
+          <label for="admin-password">Password:</label>
+          <input id="admin-password" class="field" type="password" name="password" autocomplete="current-password" maxlength="128" data-visibility-toggle="password" required />
+          <input class="button" type="submit" value="LOG IN" />
+        </form>
+        <div class="login-links">
+          <a class="button" href="/Log-Sign/LoginPage.html">Customer Login</a>
+          <a class="button" href="/index.html">Back to Home</a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

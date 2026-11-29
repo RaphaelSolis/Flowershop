@@ -1,5 +1,3 @@
-/* Supplied page specifications. Desktop sizes use the site's 1080-unit design scale.
-   Dialogs use CSS pixels; phone rules keep forms and controls usable. */
 .main-nav { font-family: "EB Garamond", serif; color: var(--yellow); }
 .shop-menu > .nav-link.active { color: #e9abbf; font-weight: 700; }
 .shop-dropdown { background: #e9abbf; border: 1rem solid var(--deep-pink); border-radius: 20.4rem; }
@@ -85,7 +83,6 @@
 .product-options-dialog[open] { animation: petal-flicker .65s ease both; }
 .product-options-dialog[data-kind="gift"][open] .option-fields { animation: petal-rise .65s ease both; }
 
-/* Checkout and form cards. */
 .content-page :is(input, select, textarea) { min-width: 0; border: 1px solid var(--pink); border-radius: 16.4px; background: var(--input-yellow); }
 .content-page .standard-form :is(label, legend) { color: var(--pink); }
 .content-page .standard-form { background: var(--card-pink); border: 1px solid var(--pink); border-radius: 36.4px; padding: 28px; }
@@ -129,7 +126,6 @@ body[data-page="contact"] .contact-heading { font-size: 42px; color: var(--green
 body[data-page="contact"] #success-dialog [data-success-message] { font-size: 14px; }
 body[data-page="feedback"] .content-page > h1 { font-size: 36px; color: var(--pink); text-align: center; }
 body[data-page="feedback"] .page-intro { font-size: 20px; font-weight: 700; font-style: italic; color: var(--pink); text-align: center; }
-body[data-page="feedback"] .standard-form :is(input, select, textarea) { font: 400 16px/1.4 "EB Garamond", serif; }
 body[data-page="feedback"] .standard-form .pill { border-radius: 16.4px; font-size: 16px; }
 body[data-page="feedback"] .content-page > h2 { color: var(--green); font-size: 42px; }
 .review-helper, #review-eligibility, #review-status { font: italic 400 12px/1.4 "EB Garamond", serif; color: var(--pink); }
@@ -173,7 +169,6 @@ body[data-page="notifications"] .content-page h1 { font-size: 38px; }
 #search-dialog .pill { font-size: 18px; border-radius: 56.4px; }
 #search-dialog .search-results { max-height: 40vh; overflow-y: auto; }
 
-/* Profile sidebar and account information. */
 .profile-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 24px; }
 .profile-sidebar, .profile-card { background: var(--card-pink); border-radius: 36.4px; padding: 28px; }
 .profile-sidebar { text-align: center; }
@@ -239,7 +234,6 @@ body[data-page="notifications"] .content-page h1 { font-size: 38px; }
 @media (prefers-reduced-motion: reduce) {
   .product-options-dialog[open], .product-options-dialog[data-kind="gift"][open] .option-fields { animation: none; }
 }
-/* Keep name/price controls legible after the desktop card shapes are applied. */
 @media (max-width: 600px) {
   .home-selectors .category-label { font-size: 14rem; }
   .home-selectors .occasion-grid .category-label { font-size: 16rem; }
@@ -250,7 +244,6 @@ body[data-page="notifications"] .content-page h1 { font-size: 38px; }
 .product-option-photo img { width: 100%; height: auto; max-width: none; }
 #success-dialog .dialog-heading h2, #success-dialog .dialog-close { color: var(--yellow); }
 
-/* Layout measured from the supplied Outputs pages, on the 1080-unit design scale. */
 html { scrollbar-width: none; }
 html::-webkit-scrollbar { display: none; }
 [hidden] { display: none !important; }
@@ -303,7 +296,8 @@ body[data-page="contact"] .content-page { padding: 68rem 70rem 180rem; }
 body[data-page="contact"] .page-intro { font: 700 36rem/1.1 "EB Garamond", serif; color: var(--pink); max-width: 900rem; margin: 0 auto 70rem !important; }
 body[data-page="contact"] .narrow-form { max-width: 880rem; margin-bottom: 95rem; }
 body[data-page="contact"] .standard-form { padding: 58rem 32rem 28rem; gap: 60rem; border-radius: 16.4rem; }
-body[data-page="contact"] .standard-form label { font: 700 25rem/1.35 Montserrat, sans-serif; color: var(--deep-pink); }
+body:is([data-page="contact"], [data-page="feedback"]) .standard-form label,
+body[data-page="feedback"] .standard-form .review-rating legend { font: 700 25rem/1.35 Montserrat, sans-serif; color: var(--deep-pink); }
 body[data-page="contact"] .standard-form :is(input, textarea),
 body[data-page="contact"] .standard-form :is(input, textarea)::placeholder { font: 700 30rem/1.4 Montserrat, sans-serif; color: var(--green); opacity: 1; }
 body[data-page="contact"] .standard-form textarea { min-height: 365rem; }
@@ -319,27 +313,25 @@ body[data-page="feedback"] .content-page { padding: 100rem 65rem 165rem; }
 body[data-page="feedback"] .content-page > h1 { font-size: 66.3rem; color: var(--pink); letter-spacing: -2rem; }
 body[data-page="feedback"] .page-intro { font: italic 700 42rem/1.2 "EB Garamond", serif; color: var(--pink); text-align: center; }
 body[data-page="feedback"] .narrow-form { max-width: 920rem; padding: 68rem 48rem 48rem; gap: 58rem; }
-body[data-page="feedback"] .standard-form :is(input, select, textarea) { font: 700 30rem/1.25 "EB Garamond", serif; }
-body[data-page="feedback"] .standard-form label { font-size: 36rem; }
 body[data-page="feedback"] .standard-form textarea { min-height: 285rem; }
 body[data-page="feedback"] .standard-form > .pill { align-self: flex-end; font-size: 32rem; border-radius: 10rem; min-width: 300rem; }
 body[data-page="feedback"] .content-page > h2 { font-size: 66.3rem; margin: 110rem 0 70rem; }
 .review-helper, #review-eligibility, #review-status { font: italic 400 20rem/1.4 "EB Garamond", serif; }
 #review-character-count { margin-top: -45rem; font-style: normal; }
 .content-page .standard-form .review-rating { border: 0; padding: 0; margin: 0; background: none; border-radius: 0; }
-.content-page .standard-form .review-rating legend { padding: 0; font-size: 36rem; background: none; color: var(--pink); margin-bottom: 8rem; }
+.content-page .standard-form .review-rating legend { padding: 0; background: none; margin-bottom: 8rem; }
 .rating-stars { display: flex; justify-content: center; gap: 10rem; padding: 16rem; background: var(--cream); border-radius: 16.4rem; }
 .rating-stars .rating-star { position: relative; cursor: pointer; display: block; font-size: 80rem !important; line-height: 1; }
 .content-page .standard-form .rating-stars .rating-star { color: #b7baaa; }
 .rating-star input { position: absolute; width: 100% !important; height: 100%; opacity: 0; margin: 0; inset: 0; cursor: pointer; }
 .rating-star:has(input:focus-visible) { outline: 2rem solid var(--deep-pink); outline-offset: 4rem; }
 .content-page .standard-form .rating-stars .rating-star.selected { color: #f8d548; }
-body[data-page="feedback"] .public-review-grid { display: grid; grid-template-columns: 1fr; gap: 65rem; max-width: 940rem; margin: 0 auto; }
+body[data-page="feedback"] .public-review-grid { display: grid; grid-template-columns: 1fr; gap: 65rem; max-width: 1060rem; margin: 0 auto; }
 body[data-page="feedback"] .public-review-grid + .public-review-grid:not(:empty) { margin-top: 65rem; }
-body[data-page="feedback"] .review-card { min-height: 240rem; padding: 26rem 34rem; border-radius: 22.4rem; box-shadow: 8rem 10rem 8rem #0003; }
-body[data-page="feedback"] .review-card .review-stars { font-size: 34rem; }
-body[data-page="feedback"] .review-card p { font: 400 23rem/1.5 Montserrat, sans-serif; margin: 25rem 0; }
-body[data-page="feedback"] .review-card strong { display: flex; gap: 16rem; align-items: center; font: 700 26rem/1.2 Montserrat, sans-serif; }
+body[data-page="feedback"] .review-card { min-height: 265rem; padding: 30rem 38rem; border-radius: 22.4rem; box-shadow: 8rem 10rem 8rem #0003; }
+body[data-page="feedback"] .review-card .review-stars { font-size: 38rem; }
+body[data-page="feedback"] .review-card > p { font: 400 28rem/1.5 Montserrat, sans-serif; margin: 25rem 0; }
+body[data-page="feedback"] .review-card strong { display: flex; gap: 16rem; align-items: center; font: 700 30rem/1.2 Montserrat, sans-serif; }
 body[data-page="feedback"] .review-card strong::before { content: ''; width: 40rem; height: 40rem; background: var(--deep-pink); mask: url("assets/home/profile.png") center/contain no-repeat; }
 .about-page { padding: 68rem 50rem 130rem; }
 .about-page h2 { display: flex; align-items: center; justify-content: center; gap: 32rem; font-size: 66.3rem; border: 0; margin: 100rem 0 55rem; padding: 0; white-space: nowrap; }
@@ -472,7 +464,8 @@ body[data-page="notifications"] .content-page h1 { font-size: 66.3rem; margin-bo
   body[data-page="contact"] .content-page, body[data-page="feedback"] .content-page, body[data-page="gallery"] .content-page, body[data-page="cart"] .content-page, body[data-page="checkout"] .content-page, body[data-page="notifications"] .content-page, .search-page, .profile-page { padding: 45px 20px 75px; }
   body[data-page="contact"] .page-intro { font-size: 24px; margin-bottom: 35px !important; }
   body[data-page="contact"] .standard-form { padding: 24px; gap: 28px; }
-  body[data-page="contact"] .standard-form label { font-size: 16px; }
+  body:is([data-page="contact"], [data-page="feedback"]) .standard-form label,
+  body[data-page="feedback"] .standard-form .review-rating legend { font-size: 16px; }
   body[data-page="contact"] .standard-form :is(input,textarea), body[data-page="contact"] .standard-form :is(input,textarea)::placeholder { font-size: 18px; }
   body[data-page="contact"] .standard-form textarea { min-height: 200px; }
   body[data-page="contact"] .contact-heading { font-size: 34px; }
@@ -483,8 +476,6 @@ body[data-page="notifications"] .content-page h1 { font-size: 66.3rem; margin-bo
   body[data-page="feedback"] .content-page > h1 { font-size: 38px; letter-spacing: -1px; }
   body[data-page="feedback"] .page-intro { font-size: 25px; }
   body[data-page="feedback"] .narrow-form { padding: 24px; gap: 28px; }
-  body[data-page="feedback"] .standard-form label, .content-page .standard-form .review-rating legend { font-size: 23px; }
-  body[data-page="feedback"] .standard-form :is(input,select,textarea) { font-size: 19px; }
   body[data-page="feedback"] .standard-form textarea { min-height: 180px; }
   body[data-page="feedback"] .standard-form > .pill { min-width: 0; font-size: 22px; }
   .rating-stars { gap: 6px; padding: 12px 4px; }
@@ -493,11 +484,11 @@ body[data-page="notifications"] .content-page h1 { font-size: 66.3rem; margin-bo
   #review-character-count { margin-top: -20px; }
   body[data-page="feedback"] .content-page > h2 { font-size: 42px; margin: 50px 0 35px; }
   body[data-page="feedback"] .public-review-grid { gap: 28px; }
-  body[data-page="feedback"] .review-card { padding: 22px; min-height: 0; }
-  body[data-page="feedback"] .review-card p { font-size: 15px; margin: 18px 0; }
-  body[data-page="feedback"] .review-card strong { font-size: 16px; }
+  body[data-page="feedback"] .review-card { padding: 24px; min-height: 0; }
+  body[data-page="feedback"] .review-card > p { font-size: 17px; margin: 18px 0; }
+  body[data-page="feedback"] .review-card strong { font-size: 18px; }
   body[data-page="feedback"] .review-card strong::before { width: 28px; height: 28px; }
-  body[data-page="feedback"] .review-card .review-stars { font-size: 28px; }
+  body[data-page="feedback"] .review-card .review-stars { font-size: 30px; }
   .about-page h2 { font-size: 34px; gap: 14px; margin: 55px 0 30px; white-space: normal; text-align: center; }
   .about-page p { font-size: 21px; margin: 24px 4px; }
   .team-grid { gap: 35px; margin-top: 35px; }
@@ -591,7 +582,6 @@ body[data-page="notifications"] .content-page h1 { font-size: 66.3rem; margin-bo
   .hero-reference, .cart-column-headings { display: none; }
 }
 
-/* Final spacing and account panels from the reference flow. */
 body[data-page="about"] .service-badges { padding-top: 88rem; }
 .about-page { padding-top: 36rem; }
 .about-page p { font-size: 26rem; line-height: 1.35; }
@@ -628,7 +618,6 @@ body[data-page="feedback"] .hero-reference .hero-image { object-position: left t
   body[data-page="about"] .service-badges { padding-top: 28rem; }
 }
 
-/* Stem quantities stay beside their own flower, as in the builder reference. */
 .flower-choice { min-width: 0; }
 .stem-quantity { display: flex; align-items: center; justify-content: center; gap: 10rem; margin-top: 16rem; }
 .stem-quantity button { border: 0; border-radius: 50%; width: 22rem; height: 22rem; padding: 0; background: var(--yellow); color: var(--pink); font-size: 22rem; line-height: 1; }
@@ -684,7 +673,6 @@ body[data-page="feedback"] .hero-reference .hero-image { object-position: left t
   .cart-price-cell output { font-size: 22px; }
 }
 
-/* Quantity buttons use the same order in shop dialogs, the builder, and cart. */
 .product-quantity { display: flex; align-items: center; gap: 8px; }
 .product-quantity button { flex: none; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: var(--yellow); color: var(--deep-pink); font: 700 26px/1 "EB Garamond", serif; }
 .product-options-dialog .product-quantity input { width: 54px; min-width: 0; padding: 6px; text-align: center; appearance: textfield; -moz-appearance: textfield; }
@@ -700,7 +688,6 @@ body[data-page="feedback"] .hero-reference .hero-image { object-position: left t
 #checkout-account-note p { margin-bottom: 20px; }
 #checkout-account-note .text-link { display: inline-block; margin: 12px; }
 
-/* Feedback controls remain interactive while publishing checks order eligibility. */
 .rating-stars .rating-star { transition: color .15s ease; }
 #review-rating-value { margin-top: -45rem; text-align: center; font-style: normal; }
 #review-form.anonymous-review .form-two-columns { grid-template-columns: minmax(0, 1fr); }
@@ -711,7 +698,6 @@ body[data-page="feedback"] .hero-reference .hero-image { object-position: left t
   .review-account-actions .text-link { font-size: 16px; }
 }
 
-/* Consistent text controls, clear hover/focus feedback, and an active menu line. */
 :root { --button-text-size: 16px; }
 :is(button, .pill, .button, input[type="submit"], input[type="button"], .text-button) {
   font-size: var(--button-text-size) !important;
@@ -741,7 +727,6 @@ button :is(.choice-caption, strong), .choice-caption { font-size: var(--button-t
 .faq:not([open]) > p { display: none; }
 .faq summary { cursor: pointer; }
 
-/* Carousels show a subset of cards so both navigation arrows can scroll. */
 .product-carousel { position: relative; padding-inline: 38px; }
 .product-grid { overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; }
 .product-card { scroll-snap-align: start; }
@@ -761,7 +746,6 @@ button :is(.choice-caption, strong), .choice-caption { font-size: var(--button-t
   :is(.carousel-next, .carousel-previous) { width: 28px; }
 }
 
-/* Builder pictures contain only the photograph; captions remain selectable text. */
 .wrapping-options .choice-photo { aspect-ratio: 318 / 310; background: #f8bea2; }
 .wrapping-options .choice-photo img { width: 100%; height: 100%; object-fit: contain; }
 .builder-step { scroll-margin-top: 28px; }
@@ -799,7 +783,6 @@ button :is(.choice-caption, strong), .choice-caption { font-size: var(--button-t
 #success-dialog .dialog-actions { justify-content: center; flex-wrap: wrap; gap: 16px; }
 #success-dialog::backdrop { background: #1c271e40; }
 
-/* Centered contact details and a correctly proportioned flower photograph. */
 body[data-page="contact"] .hero-contact { display: grid; grid-template-columns: 1fr 1fr; align-items: center; height: auto; min-height: 360px; padding: 30px; gap: 20px; background: var(--card-pink); }
 body[data-page="contact"] .hero-contact .hero-image { position: static; width: 100%; height: auto; max-height: 360px; object-fit: contain; opacity: 1; border-radius: 28px; }
 body[data-page="contact"] .hero-contact .hero-copy { position: static; width: 100%; padding: 24px; text-align: center; }
@@ -814,11 +797,7 @@ body[data-page="contact"] .contact-heading { justify-content: center; text-align
 body[data-page="contact"] .saved-inquiries { margin: 24px auto 48px; font-size: 20px; }
 body[data-page="contact"] .narrow-form { margin-bottom: 24px; }
 
-/* Feedback copy and typed values remain green; the chosen rating stays yellow. */
-body[data-page="feedback"] .content-page :is(h1, h2, p, strong, small, label, legend, input, textarea, select) { color: var(--green); }
-body[data-page="feedback"] .standard-form :is(input, textarea, select):is(:focus, :valid, :not(:placeholder-shown)) { color: var(--green); caret-color: var(--green); }
-body[data-page="feedback"] .standard-form :is(input, textarea)::placeholder { color: var(--green); opacity: .8; }
-body[data-page="feedback"] .standard-form .review-rating legend { color: var(--green); }
+body[data-page="feedback"] .content-page :is(h1, h2, p, strong, small, input, textarea, select) { color: var(--green); }
 body[data-page="feedback"] .content-page .standard-form .rating-stars .rating-star { color: var(--green); }
 body[data-page="feedback"] .content-page .standard-form .rating-stars .rating-star.selected { color: #f8d548; }
 .review-email-field { min-width: 0; }
@@ -844,7 +823,6 @@ body[data-page="feedback"] .standard-form .anonymous-toggle input { width: 18px;
   #meet-the-team { font-size: 32px; white-space: normal; }
 }
 
-/* Falling petals celebrate an order after it has been saved successfully. */
 .petal-confetti { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 100; }
 .falling-petal { position: absolute; top: -32px; width: 14px; height: 22px; border-radius: 85% 15% 70% 30%; opacity: 0; animation: petal-fall var(--duration) var(--delay) ease-in forwards; }
 @keyframes petal-fall { 0% { opacity: 0; transform: translate3d(0, -30px, 0) rotate(0deg); } 10% { opacity: .9; } 90% { opacity: .9; } 100% { opacity: 0; transform: translate3d(var(--drift), 105vh, 0) rotate(var(--spin)); } }
@@ -883,7 +861,6 @@ body[data-page="feedback"] .standard-form .anonymous-toggle input { width: 18px;
 #success-dialog .dialog-close { position: absolute; top: 10px; right: 10px; }
 body[data-page="checkout"] #success-dialog { inset: 0; margin: auto; }
 
-/* Footer links use evenly sized cells and the header's cream/pink color states. */
 .footer-menu { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(44px, auto); gap: 12px 24px; margin: 28px 0; padding: 0; font-size: clamp(16px, 1.7vw, 20px); }
 .footer-menu a { display: flex; align-items: center; min-height: 44px; padding: 6px 0; line-height: 1.3; color: var(--yellow); text-align: left; text-decoration: none; }
 .footer-menu a:is(:hover, :focus-visible, .active) { color: var(--pink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
@@ -902,14 +879,12 @@ body[data-page="checkout"] #success-dialog { inset: 0; margin: auto; }
 @media (prefers-reduced-motion: reduce) { .social-links a { transition: none; } .social-links a:is(:hover, :focus-visible) { transform: none; } }
 
 
-/* Preserve the original Canva story artwork and its clickable action. */
 .story-reference > picture { display: block; min-width: 0; }
 .story-reference > picture > img { display: block; width: 100%; height: 405rem; min-height: 360rem; object-fit: cover; object-position: left center; border-radius: 27rem; }
 @media (min-width: 601px) {
   .story.story-reference { display: block; }
   .story-reference > picture > img { height: auto; min-height: 0; max-height: none; object-fit: contain; border-radius: 0; }
   .story-reference .story-copy { position: absolute; inset: 0; display: block; margin: 0; padding: 0; background: transparent; border-radius: 0; }
-  /* The artwork includes these words; keep the real copy for screen readers. */
   .story-reference .story-copy :is(h2, p) { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
   .story-reference .story-copy .pill { position: absolute; right: 3.4%; bottom: 10.9%; width: 17.4%; height: 8.4%; min-height: 32px; margin: 0; padding: 0; gap: 6px; background: var(--deep-pink); color: var(--cream); border-radius: 64.4rem; }
   .story-reference .story-copy .pill img { width: 18rem; height: 18rem; }
