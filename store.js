@@ -344,6 +344,8 @@ const PetalStore = (function () {
       }).sort((a, b) => a.index - b.index);
       const mode = values.wrappingMode || "style";
       const wrapperName = values.wrapping?.name;
+      const wrappingColor = values.wrappingColor;
+      if (wrappingColor !== undefined && (mode !== "style" || !colors.some(([name]) => name === wrappingColor))) return null;
       let wrapping;
       if (mode === "style") {
         const style = wrapperName === undefined ? wrappings[0] : wrappings.find(wrapper => wrapper.name === wrapperName);
@@ -361,9 +363,11 @@ const PetalStore = (function () {
       line = {
         productId: "custom-bouquet", name: productDetails({ id: "custom-bouquet", name: "Customize Flowers" }).name,
         image: customFlowers[flowers[0].index].image,
-        unitPrice, quantity: item.quantity, options: { flowers, wrappingMode: mode, wrapping, ribbon, addons: extras },
+        unitPrice, quantity: item.quantity,
+        options: { flowers, wrappingMode: mode, wrapping, ...(wrappingColor ? { wrappingColor } : {}), ribbon, addons: extras },
         details: flowers.map(flower => flower.quantity + " " + flower.name + " stems").join(" · ") +
-          " · " + wrapping.name + " · " + ribbon + " ribbon" + extras.map(addon => " · " + addon.quantity + " " + addon.name + " (" + addon.details + ")").join(""),
+          " · " + wrapping.name + (wrappingColor ? " · " + wrappingColor + " wrapping color" : "") +
+          " · " + ribbon + " ribbon" + extras.map(addon => " · " + addon.quantity + " " + addon.name + " (" + addon.details + ")").join(""),
       };
     } else line = normalizeProduct(item);
     return line ? { ...line, ...(typeof item.lineId === "string" && item.lineId ? { lineId: item.lineId } : {}) } : null;

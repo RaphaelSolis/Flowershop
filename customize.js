@@ -3,9 +3,8 @@ const customization = {
   replaceId: "",
   quantity: 1,
   flowers: { 2: 6 },
-  wrappingMode: "style",
   wrapping: 0,
-  color: 0,
+  color: -1,
   ribbon: "",
   addons: {
     0: {
@@ -32,17 +31,6 @@ function selectedAddons() {
     return { ...line, name: PetalStore.productDetails(product).name, unitPrice: PetalStore.productPrice(product, line.options) };
   });
 }
-function selectedWrapping() {
-  if (customization.wrappingMode === "style")
-    return {
-      name: wrappings[customization.wrapping].name,
-      price: wrappings[customization.wrapping].price,
-    };
-  return {
-    name: colors[customization.color][0] + " plain wrapping",
-    price: SHOP_SETTINGS.plainWrappingPrice,
-  };
-}
 function customBouquetTotal() {
   const flowers = selectedFlowerItems().reduce(function (sum, flower) {
     return sum + flower.quantity * flower.unitPrice;
@@ -50,7 +38,7 @@ function customBouquetTotal() {
   const extras = selectedAddons().reduce(function (sum, addon) {
     return sum + addon.quantity * addon.unitPrice;
   }, 0);
-  return PetalStore.round(flowers + selectedWrapping().price + extras);
+  return PetalStore.round(flowers + wrappings[customization.wrapping].price + extras);
 }
 function setCustomizationAddon(index, line) {
   customization.addons[index] = line;
@@ -82,17 +70,9 @@ function updateCustomization() {
     button.disabled = !PetalStore.available(product.id) && (!flower || !selected);
   }
   for (const button of document.querySelectorAll('[data-choice="wrapping"]'))
-    button.setAttribute(
-      "aria-pressed",
-      customization.wrappingMode === "style" &&
-        Number(button.dataset.index) === customization.wrapping,
-    );
+    button.setAttribute("aria-pressed", Number(button.dataset.index) === customization.wrapping);
   for (const button of document.querySelectorAll("[data-color]"))
-    button.setAttribute(
-      "aria-pressed",
-      customization.wrappingMode === "color" &&
-        Number(button.dataset.color) === customization.color,
-    );
+    button.setAttribute("aria-pressed", Number(button.dataset.color) === customization.color);
   for (const input of document.querySelectorAll(".stem-quantity input")) input.value = customization.flowers[input.dataset.flowerQuantity] || "";
   const flowers = selectedFlowerItems();
   document.getElementById("selected-flowers").innerHTML =
@@ -145,9 +125,11 @@ function updateCustomization() {
         );
       })
       .join("") || "<p>No add-ons selected.</p>";
-  const wrapping = selectedWrapping();
-  document.getElementById("wrapping-choice-note").textContent =
-    "Selected: " + wrapping.name + ". Choosing the other mode replaces this selection.";
+  const wrapping = wrappings[customization.wrapping];
+  const wrappingColor = colors[customization.color]?.[0];
+  document.getElementById("wrapping-choice-note").textContent = wrappingColor
+    ? "Selected: " + wrappingColor + "."
+    : "Choose a plain color for your wrapping (required).";
   let rows = flowers
     .map(function (flower) {
       return (
@@ -164,6 +146,7 @@ function updateCustomization() {
   rows +=
     "<tr><td>Wrapping</td><td>" +
     wrapping.name +
+    (wrappingColor ? " · " + wrappingColor : "") +
     "</td><td>₱" +
     money(wrapping.price) +
     "</td></tr>";
@@ -189,41 +172,27 @@ function addCustomizedBouquet() {
     toast("Choose at least one flower.");
     return;
   }
+  const wrappingColor = colors[customization.color]?.[0];
+  if (!wrappingColor) {
+    toast("Choose a plain wrapping color in Step 3 before continuing.");
+    document.getElementById("edit-color").scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
   if (!colors.some(color => color[0] === customization.ribbon)) {
     toast("Choose a ribbon color in Step 4 before continuing.");
     document.getElementById("select-ribbon").scrollIntoView({ behavior: "smooth", block: "center" });
     return;
   }
-  const wrapping = selectedWrapping();
-  const extras = selectedAddons();
-  const options = {
-    flowers: flowers,
-    wrappingMode: customization.wrappingMode,
-    wrapping: wrapping,
-    ribbon: customization.ribbon,
-    addons: extras,
-  };
-  const details =
-    flowers
-      .map(function (flower) {
-        return flower.quantity + " " + flower.name + " stems";
-      })
-      .join(" · ") +
-    " · " +
-    wrapping.name + " · " + customization.ribbon + " ribbon" +
-    extras
-      .map(function (addon) {
-        return " · " + addon.quantity + " " + addon.name + " (" + addon.details + ")";
-      })
-      .join("");
   const line = {
     productId: "custom-bouquet",
-    name: "Customize Flowers",
-    image: customFlowers[flowers[0].index].image,
-    unitPrice: customBouquetTotal(),
     quantity: customization.quantity,
-    options: options,
-    details: details,
+    options: {
+      flowers,
+      wrapping: wrappings[customization.wrapping],
+      wrappingColor,
+      ribbon: customization.ribbon,
+      addons: selectedAddons(),
+    },
   };
   try { PetalStore.addLine(line, customization.replaceId); }
   catch (error) { toast(error.message); return; }
@@ -242,10 +211,14 @@ function initializeCustomization() {
     customization.replaceId = line.lineId;
     customization.quantity = line.quantity;
     customization.flowers = Object.fromEntries(line.options.flowers.map(flower => [flower.index, flower.quantity]));
-    customization.wrappingMode = line.options.wrappingMode;
     customization.ribbon = line.options.ribbon || "Pink";
-    if (customization.wrappingMode === "style") customization.wrapping = wrappings.findIndex(wrapper => wrapper.name === line.options.wrapping.name);
-    else customization.color = colors.findIndex(color => color[0] + " plain wrapping" === line.options.wrapping.name);
+    const { wrapping, wrappingMode, wrappingColor } = line.options;
+    if (wrappingMode === "color") {
+      customization.color = colors.findIndex(([name]) => name + " plain wrapping" === wrapping.name);
+    } else {
+      customization.wrapping = wrappings.findIndex(wrapper => wrapper.name === wrapping.name);
+      customization.color = colors.findIndex(([name]) => name === wrappingColor);
+    }
     customization.addons = Object.fromEntries(line.options.addons.map(addon => [Number(addon.productId.split("-")[1]), addon]));
     document.querySelector("[data-add-custom]").textContent = "SAVE CHANGES";
   }
@@ -261,11 +234,9 @@ document.addEventListener("click", function (event) {
     else customization.flowers[index] = 1;
     updateCustomization();
   } else if (button.dataset.choice === "wrapping") {
-    customization.wrappingMode = "style";
     customization.wrapping = index;
     updateCustomization();
   } else if (button.hasAttribute("data-color")) {
-    customization.wrappingMode = "color";
     customization.color = Number(button.dataset.color);
     updateCustomization();
   } else if (button.dataset.ribbon) {

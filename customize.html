@@ -14,10 +14,10 @@
     <link rel="stylesheet" href="layout.css?v=20261129-footer-alignment" />
     <script src="settings.js?v=20261122-instructions-final" defer></script>
     <script src="products.js?v=20261124-outputs" defer></script>
-    <script src="store.js?v=20261127-product-deletion" defer></script>
+    <script src="store.js?v=20261130-wrapping-color" defer></script>
     <script src="app.js?v=20261129-navigation-reviews" defer></script>
     <script src="shop.js?v=20261127-product-deletion" defer></script>
-    <script src="customize.js?v=20261127-admin-storefront" defer></script>
+    <script src="customize.js?v=20261130-wrapping-color" defer></script>
     <script src="pages.js?v=20261127-product-deletion" defer></script>
   </head>
   <body data-page="customize">
@@ -184,8 +184,8 @@
           <h2 id="customize-heading">CUSTOMIZE YOURS</h2>
           <div class="builder">
             <p class="builder-help">
-              Select several flowers and set the stem quantity for each. Choose a wrapping style OR
-              a plain color.
+              Select several flowers and set the stem quantity for each. Choose a wrapping style
+              and a plain color.
             </p>
             <section class="builder-step" id="edit-flowers">
               <h3 class="step-heading">Step 1: Choose your flower and quantity</h3>
@@ -304,7 +304,7 @@
               <div class="color-options">
                 <button
                   aria-label="Pink wrapping"
-                  aria-pressed="true"
+                  aria-pressed="false"
                   class="color-swatch"
                   data-color="0"
                   style="--swatch: #ef6e99"
@@ -375,7 +375,7 @@
                   type="button"
                 ></button>
               </div>
-              <p class="wrapping-note" id="wrapping-choice-note"></p>
+              <p class="wrapping-note" id="wrapping-choice-note" aria-live="polite"></p>
             </section>
             <section class="builder-step ribbon-step" id="select-ribbon"><h3 class="step-heading">Step 4: Select Ribbon Color</h3><div class="color-options" role="group" aria-label="Ribbon colors"><button type="button" class="color-swatch" data-ribbon="Pink" style="--swatch:#ef6e99" aria-label="Pink ribbon" aria-pressed="false"></button><button type="button" class="color-swatch" data-ribbon="Red" style="--swatch:#ff0000" aria-label="Red ribbon" aria-pressed="false"></button><button type="button" class="color-swatch" data-ribbon="Maroon" style="--swatch:#4c070f" aria-label="Maroon ribbon" aria-pressed="false"></button><button type="button" class="color-swatch" data-ribbon="Black" style="--swatch:#000000" aria-label="Black ribbon" aria-pressed="false"></button><button type="button" class="color-swatch" data-ribbon="Purple" style="--swatch:#cb6ce6" aria-label="Purple ribbon" aria-pressed="false"></button><button type="button" class="color-swatch" data-ribbon="Blue" style="--swatch:#5170ff" aria-label="Blue ribbon" aria-pressed="false"></button><button type="button" class="color-swatch" data-ribbon="White" style="--swatch:#ffffff" aria-label="White ribbon" aria-pressed="false"></button><button type="button" class="color-swatch" data-ribbon="Blush" style="--swatch:#d2a6a6" aria-label="Blush ribbon" aria-pressed="false"></button><button type="button" class="color-swatch" data-ribbon="Olive" style="--swatch:#76794d" aria-label="Olive ribbon" aria-pressed="false"></button></div><label class="sr-only" for="builder-ribbon">Ribbon color (required)</label><select id="builder-ribbon" required class="sr-only" tabindex="-1"><option value="">Choose a ribbon color</option><option>Pink</option><option>Red</option><option>Maroon</option><option>Black</option><option>Purple</option><option>Blue</option><option>White</option><option>Blush</option><option>Olive</option></select><p id="ribbon-choice-note" aria-live="polite">Choose a ribbon color to continue (required).</p></section><section class="builder-step addons-step" id="edit-addons">
               <h3 class="step-heading">Step 5: Add-ons</h3>
